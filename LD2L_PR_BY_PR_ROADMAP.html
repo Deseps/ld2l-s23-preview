@@ -322,7 +322,8 @@
   <nav class="nav-links">
     <a class="nav-link" href="./LD2L_SEASON23_SITE_DRAFT.html">Phase 1 Site Preview</a>
     <a class="nav-link" href="./LD2L_SEASON23_PHASE2_EXPANSION.html">Phase 2 (+5 Pages)</a>
-    <a class="nav-link accent" href="./LD2L_PROPOSED_BOARD_V2.html">Proposed PR Board ↗</a>
+    <a class="nav-link accent" href="./LD2L_AUTOMATION_LANE.html">Track B: Standalone Automation →</a>
+    <a class="nav-link" href="./LD2L_PROPOSED_BOARD_V2.html">Proposed PR Board ↗</a>
   </nav>
 </header>
 
@@ -361,8 +362,11 @@
   </section>
 
   <section class="pair-note">
-    <div><strong>How This Pairs With the Proposed PR Board:</strong> This Runbook is the <em>technical push recipe</em> (exact files, scripts, tests, and rollback per PR). The <a href="./LD2L_PROPOSED_BOARD_V2.html" style="color:#99d5c9;font-weight:700;">Proposed PR Board</a> is the <em>live Kanban status tracker</em> showing which PRs are Awaiting Sign-Off, Ready in Phase 1, or Queued in Phase 2–3.</div>
-    <a class="nav-link accent" href="./LD2L_PROPOSED_BOARD_V2.html">Open Live Kanban Board →</a>
+    <div><strong>Two Independent Tracks:</strong> This Runbook covers <strong>Track A (Website PRs on gmalysa/ld2l)</strong>. Standalone League Automation (Sunday pulls, caster briefs, pre-draft sandbagger checks, clip timestamps, weekly stats) has been pulled into <a href="./LD2L_AUTOMATION_LANE.html" style="color:#99d5c9;font-weight:700;">Track B: Standalone Automation</a> so it can run even if zero website changes happen!</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <a class="nav-link accent" href="./LD2L_AUTOMATION_LANE.html">Open Track B Automation →</a>
+      <a class="nav-link" href="./LD2L_PROPOSED_BOARD_V2.html">Open Live Kanban Board →</a>
+    </div>
   </section>
 
   <section class="sandbox-bar">
@@ -418,7 +422,6 @@
       <input type="search" id="searchBox" class="search-inp" placeholder="Filter file, script, or PR...">
       <button type="button" class="act-btn" onclick="setAllOpen(true)">Expand All</button>
       <button type="button" class="act-btn" onclick="setAllOpen(false)">Collapse All</button>
-      <button type="button" class="act-btn copy" onclick="copyDiscordChecklist()">Copy Discord Summary</button>
     </div>
   </section>
 
@@ -573,34 +576,6 @@ function showToast(msg) {
   t.textContent = msg;
   t.classList.add('show');
   setTimeout(() => t.classList.remove('show'), 2200);
-}
-
-function copyDiscordChecklist() {
-  const lines = [
-    '**LD2L PR-by-PR Push Plan (Phase 1 = 2 Clean PRs · $0 Free · Zero Admin Workflow Change)**',
-    '',
-    '**Phase 0 — Pre-Flight Gate:** Maintainer config/Node check + 3 isolated local clones (zero repo writes).',
-    '**Phase 1 — Approved Scope (2 Clean PRs · 0 DB Migrations):**',
-    '- **PR #1** (`fix/phase1-safety-and-stats`): 6 backend safety/HTTPS fixes + 4 `stats.js` CLI reliability fixes (6 files, zero UI changes, 3/3 unit tests passing).',
-    '- **PR #2** (`feat/phase1-s23-website-refresh`): Website 1 — Season 23 homepage/About/Rules/Past Seasons cleanup, 375px mobile table fixes, separate Schedule & Playoffs pages, and LD2L Heritage Slate/Mint/Indigo refresh. Keeps `about.md`, `rules.md`, `/news/edit/:newsid`, and every existing admin route 100% intact.',
-    '',
-    '**Phase 2 — Optional Top 5 New Pages (Separate Read-Only PRs · Vote-Gated · ~3–5 hrs total):**',
-    '- **PR #3**: Highlights & Clips Gallery (559 clips · ~30–45 min).',
-    '- **PR #4**: Season Player Stats (81 players · ~45–60 min).',
-    '- **PR #5**: Team Statistics (10 teams · ~45–60 min).',
-    '- **PR #6**: Hall of Fame & Records (748 careers · ~1 hr + Senate title check).',
-    '- **PR #7**: LD2L Hero Meta (83 games · ~1–2 hrs).',
-    '',
-    '**Phase 3 — Future Ops Automation (Post-Launch, Optional):**',
-    '- **PR #8**: DB-driven active season banner, Discord webhook, 100–4500 MMR bounds.',
-    '- **PR #9**: Sign-up vs current MMR migration + 1-weekend shadow-tested OpenDota match sync (human confirm step).',
-    '- **PR #10**: Backtested Elo win model + GitHub Actions CI (`node --test`).'
-  ].join('\n');
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(lines).then(() => showToast('Discord PR-by-PR summary copied!'));
-  } else {
-    showToast('Select text or copy from the summary table.');
-  }
 }
 
 document.querySelectorAll('#phaseFilters .f-btn').forEach(btn => {
