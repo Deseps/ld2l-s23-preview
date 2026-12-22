@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>LD2L Season 23 — Proposed Project Board (V2 Focused View)</title>
+<style>
+:root {
+  --bg: #0b1116;
+  --panel: #121b22;
+  --panel2: #18232d;
+  --border: #283845;
+  --border-hi: #4a6375;
+  --ink: #e4ecf2;
+  --dim: #9ab0c0;
+  --faint: #6e8596;
+  --slate: #364652;
+  --mint: #99d5c9;
+  --indigo: #9a93dc;
+  --amber: #f0b356;
+  --red: #f28482;
+  --green: #6ee7b7;
+  --mono: ui-monospace, SFMono-Regular, Consolas, Menlo, monospace;
+  --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 14.5px; line-height: 1.5; }
+a { color: var(--mint); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.mono { font-family: var(--mono); }
+
+/* Standalone Return Bar (auto-hidden when ?embed=1 inside Proposal shell) */
+.standalone-return {
+  position: sticky; top: 0; z-index: 9999; height: 36px; padding: 0 16px;
+  background: #0d151c; border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between; font-size: 12.5px;
+}
+.standalone-return a { color: var(--mint); font-weight: 700; }
+.standalone-return span { color: var(--faint); font-family: var(--mono); font-size: 11px; }
+html.is-embedded .standalone-return { display: none !important; }
+html.is-embedded .title-row { display: none !important; }
+html.is-embedded .topbar { position: static; background: transparent; border-bottom: 1px solid var(--border); }
+html.is-embedded .topbar-inner { padding: 6px 24px 0; }
+
+.topbar {
+  position: sticky; top: 36px; z-index: 50;
+  background: rgba(11, 17, 22, 0.96); backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+.topbar-inner { max-width: 1360px; margin: 0 auto; padding: 13px 22px 0; }
+.title-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 11px; }
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand-mark {
+  width: 36px; height: 36px; border-radius: 8px;
+  background: var(--slate); color: var(--mint);
+  font-weight: 900; font-size: 12px; display: grid; place-items: center;
+  border: 1px solid rgba(153,213,201,.45);
+}
+.brand h1 { margin: 0; font-size: 18px; }
+.brand .sub { font-size: 11.4px; color: var(--dim); font-family: var(--mono); }
+
+.subnav { display: flex; gap: 6px; overflow-x: auto; }
+.tab-btn {
+  background: transparent; color: var(--dim); border: none; border-bottom: 2px solid transparent;
+  padding: 9px 14px; font-size: 13.2px; font-weight: 600; cursor: pointer; white-space: nowrap;
+}
+.tab-btn:hover { color: var(--ink); }
+.tab-btn.active { color: var(--mint); border-bottom-color: var(--mint); }
+
+.wrap { max-width: 1360px; margin: 0 auto; padding: 18px 24px 64px; }
+.tab-pane { display: none; }
+.tab-pane.active { display: block; }
+
+.proposed-banner {
+  background: rgba(240, 179, 86, 0.1); border: 1px solid rgba(240, 179, 86, 0.36);
+  border-radius: 10px; padding: 12px 16px; margin-bottom: 16px;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 13.2px; color: #f6ddb0;
+}
+.proposed-pill {
+  font-family: var(--mono); font-size: 10.5px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase;
+  padding: 3px 8px; border-radius: 999px; background: rgba(240,179,86,.2); color: var(--amber); border: 1px solid rgba(240,179,86,.45);
+}
+
+.kpi-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-bottom: 18px; }
+@media (max-width: 980px) { .kpi-row { grid-template-columns: repeat(2, 1fr); } }
+.kpi-card { background: var(--panel); border: 1px solid var(--border); border-radius: 11px; padding: 12px 14px; }
+.kpi-k { font-family: var(--mono); font-size: 10.4px; text-transform: uppercase; letter-spacing: .08em; color: var(--dim); }
+.kpi-v { font-size: 19px; font-weight: 800; color: var(--mint); margin-top: 2px; }
+.kpi-s { font-size: 11.8px; color: var(--faint); margin-top: 2px; }
+
+.panel { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; margin-bottom: 18px; }
+.panel h2 { margin: 0 0 6px; font-size: 17.5px; }
+.panel .lead { margin: 0 0 14px; color: var(--dim); font-size: 13.4px; }
+
+.clone-flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+@media (max-width: 900px) { .clone-flow { grid-template-columns: repeat(2, 1fr); } }
+.cf-box { background: var(--panel2); border: 1px solid var(--border); border-radius: 10px; padding: 13px 14px; border-top: 3px solid var(--mint); }
+.cf-box.prot { border-top-color: var(--red); }
+.cf-box.reh { border-top-color: var(--amber); }
+.cf-box strong { display: block; font-size: 13.8px; margin-bottom: 4px; }
+.cf-box span { font-size: 12.2px; color: var(--dim); }
+
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+@media (max-width: 980px) { .grid-3 { grid-template-columns: 1fr; } }
+.gate-card { background: var(--panel2); border: 1px solid var(--border); border-radius: 10px; padding: 14px 15px; }
+.gc-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+.gc-st { font-family: var(--mono); font-size: 11px; color: var(--dim); }
+.gate-card h3 { margin: 0 0 6px; font-size: 14.8px; }
+.gate-card p { margin: 0; font-size: 12.7px; color: #dbe6ee; }
+
+.toolbar {
+  display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+  background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; margin-bottom: 14px;
+}
+.search-in { background: var(--bg); color: var(--ink); border: 1px solid var(--border); border-radius: 8px; padding: 7px 12px; min-width: 240px; font-size: 13px; }
+.btn-mint {
+  background: rgba(153,213,201,.16); color: var(--mint); border: 1px solid rgba(153,213,201,.48);
+  border-radius: 8px; padding: 7px 13px; font-family: var(--mono); font-size: 12px; font-weight: 700; cursor: pointer;
+}
+.btn-mint:hover { background: rgba(153,213,201,.28); }
+.btn-ghost {
+  background: var(--panel2); color: var(--dim); border: 1px solid var(--border);
+  border-radius: 8px; padding: 7px 12px; font-family: var(--mono); font-size: 12px; font-weight: 700; cursor: pointer;
+}
+
+.kanban { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; align-items: start; }
+@media (max-width: 1120px) { .kanban { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 680px) { .kanban { grid-template-columns: 1fr; } }
+.k-col { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+.col-amber { border-top: 3px solid var(--amber); }
+.col-mint { border-top: 3px solid var(--mint); }
+.col-ind { border-top: 3px solid var(--indigo); }
+.col-green { border-top: 3px solid var(--green); }
+.k-col-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 14px; background: var(--panel2); border-bottom: 1px solid var(--border); }
+.k-col-head strong { font-size: 14px; }
+.k-sub { font-size: 11.4px; color: var(--faint); }
+.k-cnt { font-family: var(--mono); font-size: 12px; font-weight: 800; background: var(--bg); color: var(--mint); padding: 2px 8px; border-radius: 999px; border: 1px solid var(--border); }
+.k-list { padding: 10px; display: flex; flex-direction: column; gap: 10px; min-height: 80px; }
+.k-card { background: var(--panel2); border: 1px solid var(--border); border-radius: 9px; padding: 11px 12px; }
+.kc-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 5px; }
+.kc-id { font-family: var(--mono); font-size: 10.6px; font-weight: 800; color: var(--mint); }
+.kc-track { font-family: var(--mono); font-size: 10px; color: var(--dim); background: var(--bg); padding: 2px 6px; border-radius: 4px; border: 1px solid var(--border); }
+.k-card h4 { margin: 0 0 5px; font-size: 13.5px; color: var(--ink); }
+.k-card p { margin: 0 0 9px; font-size: 12.2px; color: var(--dim); }
+.kc-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-top: 7px; border-top: 1px solid rgba(40,56,69,.7); }
+.kc-owner { font-size: 11.4px; color: var(--faint); }
+.kc-owner strong { color: var(--ink); }
+.kc-move { background: var(--bg); color: var(--ink); border: 1px solid var(--border-hi); border-radius: 6px; padding: 3px 6px; font-size: 11px; }
+
+.tscroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.tbl { width: 100%; border-collapse: collapse; font-size: 13.2px; min-width: 680px; }
+.tbl th, .tbl td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+.tbl th { background: var(--panel2); font-family: var(--mono); font-size: 10.8px; text-transform: uppercase; letter-spacing: .07em; color: var(--dim); }
+.badge { font-family: var(--mono); font-size: 10.2px; font-weight: 700; padding: 2px 7px; border-radius: 5px; border: 1px solid transparent; display: inline-block; white-space: nowrap; }
+.b-amber { background: rgba(240,179,86,.15); color: var(--amber); border-color: rgba(240,179,86,.4); }
+.b-ind { background: rgba(154,147,220,.18); color: #d3cff8; border-color: rgba(154,147,220,.45); }
+.b-mint { background: rgba(153,213,201,.16); color: var(--mint); border-color: rgba(153,213,201,.45); }
+
+.rec-card { background: var(--panel2); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; margin-bottom: 12px; }
+.rc-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 10px; }
+.rc-head h3 { margin: 0; font-size: 15px; }
+.rc-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+@media (max-width: 780px) { .rc-grid { grid-template-columns: 1fr; } }
+.rc-k { display: block; font-family: var(--mono); font-size: 10.4px; text-transform: uppercase; letter-spacing: .08em; color: var(--mint); font-weight: 700; margin-bottom: 2px; }
+.rc-grid p { margin: 0; font-size: 12.6px; color: #dbe6ee; }
+
+/* V2 Focused Default: Hide Prep Completed & Changelog until toggled ON */
+.kanban { grid-template-columns: repeat(3, 1fr); }
+.kanban.show-done { grid-template-columns: repeat(4, 1fr); }
+@media (max-width: 1120px) { .kanban, .kanban.show-done { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 680px) { .kanban, .kanban.show-done { grid-template-columns: 1fr; } }
+.k-col[data-col="done"] { display: none; }
+.kanban.show-done .k-col[data-col="done"] { display: block; }
+.changelog-tab { display: none; }
+body.show-archive .changelog-tab { display: inline-block; }
+.toggle-lbl {
+  display: inline-flex; align-items: center; gap: 7px; cursor: pointer;
+  background: var(--panel2); border: 1px solid var(--border-hi); border-radius: 8px;
+  padding: 6px 11px; font-size: 12.2px; font-weight: 600; color: var(--ink);
+}
+.toggle-lbl input { accent-color: var(--mint); width: 15px; height: 15px; cursor: pointer; }
+.default-pill {
+  font-family: var(--mono); font-size: 10.6px; color: var(--mint);
+  background: rgba(153,213,201,.1); border: 1px solid rgba(153,213,201,.32);
+  padding: 3px 8px; border-radius: 999px;
+}
+</style>
+<script>
+if (new URLSearchParams(window.location.search).get('embed') === '1') {
+  document.documentElement.classList.add('is-embedded');
+}
+</script>
+</head>
+<body>
+
+<div class="standalone-return">
+  <a id="v2BackLink" href="./LD2L_SEASON23_SITE_DRAFT.html">← Phase 1 Site Preview</a>
+  <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center;">
+    <a href="./LD2L_PR_BY_PR_ROADMAP.html" style="color:#99d5c9;font-weight:700;">PR-by-PR Push Runbook →</a>
+    <a href="./LD2L_SEASON23_PHASE2_EXPANSION.html" style="color:#d8e3ea;">Phase 2 (+5 Pages)</a>
+    <span>Proposed Project Board · Not Yet Adopted</span>
+  </div>
+</div>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="title-row">
+      <div class="brand">
+        <div class="brand-mark">LD2L</div>
+        <div>
+          <h1>LD2L Season 23 — Proposed Project Board</h1>
+          <div class="sub">Live Read-Only Snapshot from gmalysa/ld2l @ f9ad224 · Synced 2026-12-22 11:26</div>
+        </div>
+      </div>
+    </div>
+    <nav class="subnav" role="tablist">
+      <button type="button" class="tab-btn active" onclick="showTab('kanban', this)">Proposed Kanban (22)</button>
+      <button type="button" class="tab-btn" onclick="showTab('git', this)">Safe Rollout &amp; Gates A–F</button>
+      <button type="button" class="tab-btn" onclick="showTab('github', this)">Live Upstream Issues &amp; PRs (8)</button>
+      <button type="button" class="tab-btn changelog-tab" id="btnMilestones" onclick="showTab('milestones', this)">Changelog &amp; Milestones</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="proposed-banner">
+    <span class="proposed-pill">Proposed Only</span>
+    <span><strong>Not yet adopted.</strong> This board shows how approved work, live upstream <code>gmalysa/ld2l</code> issues, and isolated small pull requests would be tracked if the league greenlights Phase 1–3.</span>
+  </div>
+
+  <div class="kpi-row">
+    <div class="kpi-card"><div class="kpi-k">Awaiting Sign-Off</div><div class="kpi-v" style="color:var(--amber);" id="kpi-gate">5</div><div class="kpi-s">Team / Maintainer Calls</div></div>
+    <div class="kpi-card"><div class="kpi-k">Phase 1 Approved</div><div class="kpi-v" id="kpi-next">3</div><div class="kpi-s">2 Clean PRs + Sandbox</div></div>
+    <div class="kpi-card"><div class="kpi-k">Optional Phase 2–3</div><div class="kpi-v" style="color:var(--indigo);" id="kpi-backlog">5</div><div class="kpi-s">Top 5 Pages + Future Auto</div></div>
+    <div class="kpi-card"><div class="kpi-k">Upstream Open</div><div class="kpi-v" style="color:var(--indigo);">5 Issues · 3 PRs</div><div class="kpi-s">Live from gmalysa/ld2l</div></div>
+    <div class="kpi-card"><div class="kpi-k">Season 23 Draft</div><div class="kpi-v" style="color:var(--green);">Feb 7, 2027</div><div class="kpi-s">4.5K Cap · W1 Feb 21</div></div>
+  </div>
+
+  <section id="tab-kanban" class="tab-pane active">
+    <div class="toolbar">
+      <input type="search" class="search-in" id="kSearch" placeholder="Filter tasks (PR #1A, MySQL, Senate, mobile)..." oninput="filterKanban()"/>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <span class="default-pill" id="viewModePill">Default View: Active Decisions &amp; Branches Only</span><label class="toggle-lbl"><input type="checkbox" id="toggleArchive" onchange="toggleArchiveCols(this.checked)"/> Show Completed &amp; Changelog</label><button type="button" class="btn-mint" onclick="exportBoardNote(this)">Copy Proposed Status Summary</button>
+        <button type="button" class="btn-ghost" onclick="resetBoard()">Reset Local Moves</button>
+      </div>
+    </div>
+    <div class="kanban">
+      
+        <div class="k-col col-amber" data-col="gate">
+          <div class="k-col-head">
+            <div><strong>Awaiting Sign-Off</strong><div class="k-sub">Decisions needed before opening branches</div></div>
+            <span class="k-cnt" id="cnt-gate">5</span>
+          </div>
+          <div class="k-list" id="col-gate">
+            <article class="k-card" data-id="T-05" data-status="gate" data-track="gate · team review" data-search="t-05 gate · team review share season 23 proposal portal with senate &amp; maintainer organizers waiting on review review phase 1 immediate cleanup, optional phase 2 visual previews, and phase 3 free capability vote with the senate and site maintainer.">
+              <div class="kc-top">
+                <span class="kc-id">T-05</span>
+                <span class="kc-track">Gate · Team Review</span>
+              </div>
+              <h4>Share Season 23 Proposal Portal With Senate &amp; Maintainer</h4>
+              <p>Review Phase 1 immediate cleanup, optional Phase 2 visual previews, and Phase 3 free capability vote with the Senate and site maintainer.</p>
+              <div class="kc-foot">
+                <span class="kc-owner">Owner: <strong>Organizers</strong></span>
+                <select class="kc-move" aria-label="Change status for T-05" onchange="moveCard('T-05', this.value)">
+                  <option value="gate" selected>Awaiting Sign-Off</option>
+                  <option value="next" >Phase 1 Next</option>
+                  <option value="backlog" >Phase 2–3</option>
+                  <option value="done" >Done</option>
+                </select>
+              </div>
+            </article>
+            <article class="k-card" data-id="T-05B" data-status="gate" data-track="gate · scope sign-off" data-search="t-05b gate · scope sign-off confirm keep / write-off calls on visuals &amp; capabilities organizers waiting on pick confirm which visual options and ranked automation capabilities to keep, defer, or write off before any code branch opens.">
+              <div class="kc-top">
+                <span class="kc-id">T-05B</span>
+                <span class="kc-track">Gate · Scope Sign-Off</span>
+              </div>
+              <h4>Confirm Keep / Write-Off Calls on Visuals &amp; Capabilities</h4>
+              <p>Confirm which visual options and ranked automation capabilities to keep, defer, or write off before any code branch opens.</p>
+              <div class="kc-foot">
+                <span class="kc-owner">Owner: <strong>Organizers</strong></span>
+                <select class="kc-move" aria-label="Change status for T-05B" onchange="moveCard('T-05B', this.value)">
+                  <option value="gate" selected>Awaiting Sign-Off</option>
+                  <option value="next" >Phase 1 Next</option>
+                  <option value="backlog" >Phase 2–3</option>
+                  <option value="done" >Done</option>
+                </select>
+              </div>
+            </article>
+            <article class="k-card" data-id="T-06" data-status="gate" data-track="gate · local sandbox" data-search="t-06 gate · local sandbox approve local 3-clone sandbox directory for gmalysa/ld2l organizers waiting on go hard boundary: do not clone or build until organizers approve the isolated reference / development / rehearsal sandbox paths.">
+              <div class="kc-top">
+                <span class="kc-id">T-06</span>
+                <span class="kc-track">Gate · Local Sandbox</span>
+              </div>
+              <h4>Approve Local 3-Clone Sandbox Directory for gmalysa/ld2l</h4>
+              <p>Hard boundary: do not clone or build until organizers approve the isolated Reference / Development / Rehearsal sandbox paths.</p>
+              <div class="kc-foot">
+                <span class="kc-owner">Owner: <strong>Organizers</strong></span>
+                <select class="kc-move" aria-label="Change status for T-06" onchange="moveCard('T-06', this.value)">
+                  <option value="gate" selected>Awaiting Sign-Off</option>
+                  <option value="next" >Phase 1 Next</option>
+                  <option value="backlog" >Phase 2–3</option>
+                  <option value="done" >Done</option>
+                </select>
+              </div>
+            </article>
+            <article class="k-card" data-id="T-07" data-status="gate" data-track="gate · senate" data-search="t-07 gate · senate finalize open season 23 details (playoffs, under-2k, admin list) ld2l senate pending vote confirm 8-team double elim (gf bo3/bo5, &gt;8-team cut, may 9 mother&#x27;s day), under-2k overriding +1 star, and active admin list on /about.">
+              <div class="kc-top">
+                <span class="kc-id">T-07</span>
+                <span class="kc-track">Gate · Senate</span>
+              </div>
+              <h4>Finalize Open Season 23 Details (Playoffs, Under-2K, Admin List)</h4>
+              <p>Confirm 8-Team Double Elim (GF Bo3/Bo5, &gt;8-team cut, May 9 Mother&#x27;s Day), Under-2K overriding +1 star, and active admin list on /about.</p>
+              <div class="kc-foot">
+                <span class="kc-owner">Owner: <strong>LD2L Senate</strong></span>
+                <select class="kc-move" aria-label="Change status for T-07" onchange="moveCard('T-07', this.value)">
+                  <option value="gate" selected>Awaiting Sign-Off</option>
+                  <option value="next" >Phase 1 Next</option>
+                  <option value="backlog" >Phase 2–3</option>
+                  <option value="done" >Done</option>
+                </select>
+              </div>
+            </article>
+            <article class="k-card" data-id="T-08" data-status="gate" data-track="gate · maintainer" data-search="t-08 gate · maintainer confirm prod config.json, node version &amp; less compiler site maintainer before pr #1a verify real session_secret &amp; kbaas_key exist in production config.json, plus confirm node (18+ for node --test) and lessc versions before deploy.">
+              <div class="kc-top">
+                <span class="kc-id">T-08</span>
+                <span class="kc-track">Gate · Maintainer</span>
+              </div>
+              <h4>Confirm Prod config.json, Node Version &amp; Less Compiler</h4>
+              <p>Verify real session_secret &amp; kbaas_key exist in production config.json, plus confirm Node (18+ for node --test) and lessc versions before deploy.</p>
+              <div class="kc-foot">
+                <span class="kc-owner">Owner: <strong>Site Maintainer</strong></span>
+                <select class="kc-move" aria-label="Change status for T-08" onchange="moveCard('T-08', this.value)">
+                  <option value="gate" selected>Awaiting Sign-Off</option>
+                  <option value="next" >Phase 1 Next</option>
+                  <option value="backlog" >Phase 2–3</option>
+                  <option value="done" >Done</option>
+                </select>
+              </div>
+            </article></div>
+        </div>
+        <div class="k-col col-mint" data-col="next">
+          <div class="k-col-head">
+            <div><strong>Phase 1 · Approved Now (2 Clean PRs)</strong><div class="k-sub">Backend safety PR #1 + Website 1 PR #2</div></div>
+            <span class="k-cnt" id="cnt-next">3</span>
+          </div>
+          <div class="k-list" id="col-next">
+            <article class="k-card" data-id="T-09" data-status="next" data-track="phase 1 · pr #1" data-search="t-09 phase 1 · pr #1 backend safety-net https stats.js reliability 10 fixes 6 files zero ui">
+              <div class="kc-top">
+                <span class="kc-id">PR #1</span>
+                <span class="kc-track">Phase 1 · Merge First</span>
+              </div>
+              <h4>PR #1: Backend Safety-Net, HTTPS &amp; stats.js (10 Fixes · 6 Files)</h4>
+              <p>Zero UI changes, zero DB migrations: constant-time API key helper + log redaction, prod secret guard, bot URL space fix, HTTPS Steam icons, remove dead route, plus all 4 stats.js CLI fixes (3/3 unit tests passing). <a href="./LD2L_PR_BY_PR_ROADMAP.html#card-PR__1" style="color:#99d5c9;font-weight:700;">Exact Diff &amp; Rollback →</a></p>
+              <div class="kc-foot">
+                <span class="kc-owner">Branch: <strong>fix/phase1-safety-and-stats</strong></span>
+                <select class="kc-move" aria-label="Change status for T-09" onchange="moveCard('T-09', this.value)">
+                  <option value="gate" >Awaiting Sign-Off</option>
+                  <option value="next" selected>Phase 1 Next</option>
+                  <option value="backlog" >Phase 2–3</option>
+                  <option value="done" >Done</option>
+                </select>
+              </div>
+            </article>
+            <article class="k-card" data-id="T-11" data-status="next" data-track="phase 1 · pr #2" data-search="t-11 phase 1 · pr #2 website 1 season 23 cleanup mobile fixes ld2l heritage refresh about.md rules.md playoffs schedule">
+              <div class="kc-top">
+                <span class="kc-id">PR #2</span>
+                <span class="kc-track">Phase 1 · Website 1</span>
+              </div>
+              <h4>PR #2: Website 1 — S23 Cleanup, Mobile &amp; LD2L Heritage Refresh</h4>
+              <p>Single S23 home card, updated about.md/rules.md, newest-first archive, 375px phone table scroll + 54px hamburger nav, separated Schedule &amp; Playoffs pages, zero admin workflow disruption. <a href="./LD2L_PR_BY_PR_ROADMAP.html#card-PR__2" style="color:#99d5c9;font-weight:700;">Exact Diff &amp; Rollback →</a></p>
+              <div class="kc-foot">
+                <span class="kc-owner">Branch: <strong>feat/phase1-s23-website-refresh</strong></span>
+                <select class="kc-move" aria-label="Change status for T-11" onchange="moveCard('T-11', this.value)">
+                  <option value="gate" >Awaiting Sign-Off</option>
+                  <option value="next" selected>Phase 1 Next</option>
+                  <option value="backlog" >Phase 2–3</option>
+                  <option value="done" >Done</option>
+                </select>
+              </div>
+            </article>
+            <article class="k-card" data-id="T-13" data-status="next" data-track="phase 0 · sandbox" data-search="t-13 phase 0 · sandbox local mysql setup 27 migrations triple sandbox clones a b c">
+              <div class="kc-top">
+                <span class="kc-id">GATE-0</span>
+                <span class="kc-track">Local Triple-Sandbox</span>
+              </div>
+              <h4>Spin Up Clones A/B/C + Local MySQL (27 Migrations)</h4>
+              <p>Test PR #1 and PR #2 offline in Clone B against seeded MySQL, verify admin News/About/Rules editing + 375px mobile, then rehearse clean apply + revert in Clone C. <a href="./LD2L_PR_BY_PR_ROADMAP.html#card-GATE_0" style="color:#99d5c9;font-weight:700;">Sandbox Gate →</a></p>
+              <div class="kc-foot">
+                <span class="kc-owner">Target: <strong>LD2L_Site_Sandbox</strong></span>
+                <select class="kc-move" aria-label="Change status for T-13" onchange="moveCard('T-13', this.value)">
+                  <option value="gate" >Awaiting Sign-Off</option>
+                  <option value="next" selected>Phase 1 Next</option>
+                  <option value="backlog" >Phase 2–3</option>
+                  <option value="done" >Done</option>
+                </select>
+              </div>
+            </article></div>
+        </div>
+        <div class="k-col col-ind" data-col="backlog">
+          <div class="k-col-head">
+            <div><strong>Phase 2–3 · Vote-Gated / Optional</strong><div class="k-sub">Excluded from Phase 1 · 100% free ($0)</div></div>
+            <span class="k-cnt" id="cnt-backlog">5</span>
+          </div>
+          <div class="k-list" id="col-backlog">
+            <article class="k-card" data-id="T-14" data-status="backlog" data-track="phase 2 · pr #3–#7" data-search="t-14 phase 2 pr #3 #4 #5 #6 #7 top 5 new pages highlights clips player stats team stats hall of fame hero meta">
+              <div class="kc-top">
+                <span class="kc-id">PR #3–#7</span>
+                <span class="kc-track">Phase 2 · Top 5 New Pages</span>
+              </div>
+              <h4>Phase 2: Top 5 New Read-Only Pages (Vote-Gated · ~3–5 hrs total)</h4>
+              <p>Excluded from Phase 1. Pick any mix of: #3 Highlights &amp; Clips (559 clips), #4 Season Player Stats, #5 Team Stats, #6 Hall of Fame &amp; Records, #7 Hero Meta. <a href="./LD2L_PR_BY_PR_ROADMAP.html#card-PR__3" style="color:#99d5c9;font-weight:700;">View PR #3–#7 →</a></p>
+              <div class="kc-foot">
+                <span class="kc-owner">Preview: <a href="./LD2L_SEASON23_PHASE2_EXPANSION.html" style="color:#d8e3ea;"><strong>Website 2 ↗</strong></a></span>
+                <select class="kc-move" aria-label="Change status for T-14" onchange="moveCard('T-14', this.value)">
+                  <option value="gate" >Awaiting Sign-Off</option>
+                  <option value="next" >Phase 1 Next</option>
+                  <option value="backlog" selected>Phase 2–3</option>
+                  <option value="done" >Done</option>
+                </select>
+              </div>
+            </article>
+            <article class="k-card" data-id="T-15" data-status="backlog" data-track="phase 3 · pr #8" data-search="t-15 phase 3 · pr #8 db-driven homepage discord webhook mmr bounds jan inhouse">
+              <div class="kc-top">
+                <span class="kc-id">PR #8</span>
+                <span class="kc-track">Phase 3 · Quick Auto</span>
+              </div>
+              <h4>PR #8: DB-Driven Season Banner, Discord Webhook &amp; MMR Bounds</h4>
+              <p>Drive homepage banner from active season, wire existing discord_news_webhook, enforce 100–4500 MMR bounds, add Stand-Ins search &amp; Jan Inhouse qualifier. <a href="./LD2L_PR_BY_PR_ROADMAP.html#card-PR__8" style="color:#99d5c9;font-weight:700;">Runbook →</a></p>
+              <div class="kc-foot">
+                <span class="kc-owner">Owner: <strong>Contributors</strong></span>
+                <select class="kc-move" aria-label="Change status for T-15" onchange="moveCard('T-15', this.value)">
+                  <option value="gate" >Awaiting Sign-Off</option>
+                  <option value="next" >Phase 1 Next</option>
+                  <option value="backlog" selected>Phase 2–3</option>
+                  <option value="done" >Done</option>
+                </select>
+              </div>
+            </article>
+            <article class="k-card" data-id="T-16" data-status="backlog" data-track="phase 3 · pr #9" data-search="t-16 phase 3 · pr #9 sign-up vs current mmr migration opendota lobby sync match discovery">
+              <div class="kc-top">
+                <span class="kc-id">PR #9</span>
+                <span class="kc-track">Phase 3 · Match Sync</span>
+              </div>
+              <h4>PR #9: Sign-Up vs Current MMR Migration + OpenDota Lobby Sync</h4>
+              <p>Additive DB migration for Sign-Up vs Current MMR; deterministic lobby matcher with mandatory human confirm step (ties to upstream Issue #25). <a href="./LD2L_PR_BY_PR_ROADMAP.html#card-PR__9" style="color:#99d5c9;font-weight:700;">Runbook →</a></p>
+              <div class="kc-foot">
+                <span class="kc-owner">Owner: <strong>Contributors</strong></span>
+                <select class="kc-move" aria-label="Change status for T-16" onchange="moveCard('T-16', this.value)">
+                  <option value="gate" >Awaiting Sign-Off</option>
+                  <option value="next" >Phase 1 Next</option>
+                  <option value="backlog" selected>Phase 2–3</option>
+                  <option value="done" >Done</option>
+                </select>
+              </div>
+            </article>
+            <article class="k-card" data-id="T-17" data-status="backlog" data-track="phase 3 · pr #10" data-search="t-17 phase 3 · pr #10 backtested elo win model github actions ci node test">
+              <div class="kc-top">
+                <span class="kc-id">PR #10</span>
+                <span class="kc-track">Phase 3 · Elo &amp; CI</span>
+              </div>
+              <h4>PR #10: Backtested Elo Win Model + GitHub Actions CI</h4>
+              <p>Replace flat 46–54% win formula with backtested Elo/logistic curve, add node --test suites &amp; free GitHub Actions CI (ties to upstream Issue #10). <a href="./LD2L_PR_BY_PR_ROADMAP.html#card-PR__10" style="color:#99d5c9;font-weight:700;">Runbook →</a></p>
+              <div class="kc-foot">
+                <span class="kc-owner">Owner: <strong>Contributors</strong></span>
+                <select class="kc-move" aria-label="Change status for T-17" onchange="moveCard('T-17', this.value)">
+                  <option value="gate" >Awaiting Sign-Off</option>
+                  <option value="next" >Phase 1 Next</option>
+                  <option value="backlog" selected>Phase 2–3</option>
+                  <option value="done" >Done</option>
+                </select>
+              </div>
+            </article>
+            <article class="k-card" data-id="T-19" data-status="backlog" data-track="gate · shadow test" data-search="t-19 gate · shadow test shadow-run match discovery over 1 live weekend zero live writes">
+              <div class="kc-top">
+                <span class="kc-id">GATE-P3</span>
+                <span class="kc-track">Gate · Shadow Test</span>
+              </div>
+              <h4>Shadow-Run Match Discovery Over 1 Live Weekend (Zero Live Writes)</h4>
+              <p>Verify all 13 match-discovery edge cases (404/429/scrim/duplicate/stand-in) with zero authoritative database writes before merging PR #9.</p>
+              <div class="kc-foot">
+                <span class="kc-owner">Owner: <strong>Contributors</strong></span>
+                <select class="kc-move" aria-label="Change status for T-19" onchange="moveCard('T-19', this.value)">
+                  <option value="gate" >Awaiting Sign-Off</option>
+                  <option value="next" >Phase 1 Next</option>
+                  <option value="backlog" selected>Phase 2–3</option>
+                  <option value="done" >Done</option>
+                </select>
+              </div>
+            </article></div>
+        </div>
+        <div class="k-col col-green" data-col="done">
+          <div class="k-col-head">
+            <div><strong>Prep Completed</strong><div class="k-sub">Verified audits, drafts & quarantine complete</div></div>
+            <span class="k-cnt" id="cnt-done">6</span>
+          </div>
+          <div class="k-list" id="col-done">
+            <article class="k-card" data-id="T-01" data-status="done" data-track="prep · audit" data-search="t-01 prep · audit live 20-view audit of ld2l.org &amp; external link check league ops completed captured 20 desktop/mobile views; verified dead ld2l.gg (522), mobile +297px/+229px clips, stand-ins contrast, and 30 empty schedule links.">
+              <div class="kc-top">
+                <span class="kc-id">T-01</span>
+                <span class="kc-track">Prep · Audit</span>
+              </div>
+              <h4>Live 20-View Audit of ld2l.org &amp; External Link Check</h4>
+              <p>Captured 20 desktop/mobile views; verified dead ld2l.gg (522), mobile +297px/+229px clips, Stand-Ins contrast, and 30 empty schedule links.</p>
+              <div class="kc-foot">
+                <span class="kc-owner">Owner: <strong>League Ops</strong></span>
+                <select class="kc-move" aria-label="Change status for T-01" onchange="moveCard('T-01', this.value)">
+                  <option value="gate" >Awaiting Sign-Off</option>
+                  <option value="next" >Phase 1 Next</option>
+                  <option value="backlog" >Phase 2–3</option>
+                  <option value="done" selected>Done</option>
+                </select>
+              </div>
+            </article>
+            <article class="k-card" data-id="T-02" data-status="done" data-track="prep · safety" data-search="t-02 prep · safety upstream safety &amp; stats.js patch drafted &amp; unit-tested web maintainers staged locally 10 isolated fixes on upstream f9ad224 staged with 3 passing unit tests (zero live pushes or prs opened).">
+              <div class="kc-top">
+                <span class="kc-id">T-02</span>
+                <span class="kc-track">Prep · Safety</span>
+              </div>
+              <h4>Upstream Safety &amp; stats.js Patch Drafted &amp; Unit-Tested</h4>
+              <p>10 isolated fixes on upstream f9ad224 staged with 3 passing unit tests (zero live pushes or PRs opened).</p>
+              <div class="kc-foot">
+                <span class="kc-owner">Owner: <strong>Web Maintainers</strong></span>
+                <select class="kc-move" aria-label="Change status for T-02" onchange="moveCard('T-02', this.value)">
+                  <option value="gate" >Awaiting Sign-Off</option>
+                  <option value="next" >Phase 1 Next</option>
+                  <option value="backlog" >Phase 2–3</option>
+                  <option value="done" selected>Done</option>
+                </select>
+              </div>
+            </article>
+            <article class="k-card" data-id="T-03" data-status="done" data-track="prep · proposal" data-search="t-03 prep · proposal unified season 23 proposal portal &amp; interactive previews league ops ready for review clean sidebar proposal portal, interactive 10-view season 23 heritage draft with official ld2l-logo.png, native vector 8-team bracket, and 5-look visual directions gallery.">
+              <div class="kc-top">
+                <span class="kc-id">T-03</span>
+                <span class="kc-track">Prep · Proposal</span>
+              </div>
+              <h4>Unified Season 23 Proposal Portal &amp; Interactive Previews</h4>
+              <p>Clean sidebar proposal portal, interactive 10-view Season 23 Heritage draft with official ld2l-logo.png, native vector 8-team bracket, and 5-look visual directions gallery.</p>
+              <div class="kc-foot">
+                <span class="kc-owner">Owner: <strong>League Ops</strong></span>
+                <select class="kc-move" aria-label="Change status for T-03" onchange="moveCard('T-03', this.value)">
+                  <option value="gate" >Awaiting Sign-Off</option>
+                  <option value="next" >Phase 1 Next</option>
+                  <option value="backlog" >Phase 2–3</option>
+                  <option value="done" selected>Done</option>
+                </select>
+              </div>
+            </article>
+            <article class="k-card" data-id="T-04" data-status="done" data-track="prep · calendar" data-search="t-04 prep · calendar dec 21 senate calendar &amp; season 23 rules alignment ld2l senate confirmed 4.5k cap, min 8 teams, draft feb 7, scrim feb 14, w1 feb 21, us dst mar 14, easter bye mar 28 (uk bst return), w6–7 apr 4/11, jan inhouses sun 5 pm et.">
+              <div class="kc-top">
+                <span class="kc-id">T-04</span>
+                <span class="kc-track">Prep · Calendar</span>
+              </div>
+              <h4>Dec 21 Senate Calendar &amp; Season 23 Rules Alignment</h4>
+              <p>4.5K cap, min 8 teams, Draft Feb 7, Scrim Feb 14, W1 Feb 21, US DST Mar 14, Easter Bye Mar 28 (UK BST return), W6–7 Apr 4/11, Jan Inhouses Sun 5 PM ET.</p>
+              <div class="kc-foot">
+                <span class="kc-owner">Owner: <strong>LD2L Senate</strong></span>
+                <select class="kc-move" aria-label="Change status for T-04" onchange="moveCard('T-04', this.value)">
+                  <option value="gate" >Awaiting Sign-Off</option>
+                  <option value="next" >Phase 1 Next</option>
+                  <option value="backlog" >Phase 2–3</option>
+                  <option value="done" selected>Done</option>
+                </select>
+              </div>
+            </article>
+            <article class="k-card" data-id="T-04B" data-status="done" data-track="prep · policy" data-search="t-04b prep · policy non-commercial $0 policy &amp; duplicate script quarantine organizers standing rule quarantined 57 obsolete files (44 exact duplicates, 7 legacy pay/gold/tier scripts, 6 unrelated deadlock scripts) reversibly; 545 clean unique scripts verified at $0 free-tier only.">
+              <div class="kc-top">
+                <span class="kc-id">T-04B</span>
+                <span class="kc-track">Prep · Policy</span>
+              </div>
+              <h4>Non-Commercial $0 Policy &amp; Duplicate Script Quarantine</h4>
+              <p>Quarantined 57 obsolete files (44 exact duplicates, 7 legacy pay/gold/tier scripts, 6 unrelated Deadlock scripts) reversibly; 545 clean unique scripts verified at $0 free-tier only.</p>
+              <div class="kc-foot">
+                <span class="kc-owner">Owner: <strong>Organizers</strong></span>
+                <select class="kc-move" aria-label="Change status for T-04B" onchange="moveCard('T-04B', this.value)">
+                  <option value="gate" >Awaiting Sign-Off</option>
+                  <option value="next" >Phase 1 Next</option>
+                  <option value="backlog" >Phase 2–3</option>
+                  <option value="done" selected>Done</option>
+                </select>
+              </div>
+            </article>
+            <article class="k-card" data-id="T-04C" data-status="done" data-track="prep · ranking" data-search="t-04c prep · ranking 10 ranked free capabilities &amp; local sandbox demos league ops ready for vote grouped usable local scripts into 10 utility-ranked capabilities (#1 match sync -&gt; #10 free fantasy) with interactive team voting and small sandbox demos.">
+              <div class="kc-top">
+                <span class="kc-id">T-04C</span>
+                <span class="kc-track">Prep · Ranking</span>
+              </div>
+              <h4>10 Ranked Free Capabilities &amp; Local Sandbox Demos</h4>
+              <p>Grouped usable local scripts into 10 utility-ranked capabilities (#1 Match Sync -&gt; #10 Free Fantasy) with interactive team voting and small sandbox demos.</p>
+              <div class="kc-foot">
+                <span class="kc-owner">Owner: <strong>League Ops</strong></span>
+                <select class="kc-move" aria-label="Change status for T-04C" onchange="moveCard('T-04C', this.value)">
+                  <option value="gate" >Awaiting Sign-Off</option>
+                  <option value="next" >Phase 1 Next</option>
+                  <option value="backlog" >Phase 2–3</option>
+                  <option value="done" selected>Done</option>
+                </select>
+              </div>
+            </article></div>
+        </div>
+    </div>
+  </section>
+
+  <section id="tab-git" class="tab-pane">
+    <div class="panel">
+      <h2>Safe 3-Clone Integration Workflow (Zero Risk to <code>gmalysa/ld2l</code>)</h2>
+      <p class="lead">Nothing is ever edited directly on upstream and no PR is opened without a clean rehearsal, test output, and explicit organizer approval:</p>
+      <div class="clone-flow">
+        <div class="cf-box prot"><strong>Official Repo (Protected)</strong><span><code>gmalysa/ld2l</code> — read/fetch only. Zero pushes, forks, or comments without explicit approval.</span></div>
+        <div class="cf-box"><strong>Clone A — Reference</strong><span>Clean unmodified baseline checkout. Records exact commit, Node/Less versions, and baseline behavior.</span></div>
+        <div class="cf-box"><strong>Clone B — Development</strong><span>Isolated branch per approved task (e.g., <code>cleanup/pr-1a</code>). Implements &amp; unit-tests one small change at a time.</span></div>
+        <div class="cf-box reh"><strong>Clone C — Merge Rehearsal</strong><span>Disposable clean clone from Clone A. Rehearses the merge locally, runs tests, verifies rollback → produces PR review packet.</span></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>Proposed Delivery Gates — A Through F</h2>
+      <p class="lead">Supports running Phase 2 visuals and Phase 3 free automation in parallel behind dev flags without ever delaying Phase 1 cleanup:</p>
+      <div class="grid-3">
+        
+        <article class="gate-card">
+          <div class="gc-top"><span class="badge b-mint">GATE A</span><span class="gc-st">Phase 0</span></div>
+          <h3>Audit, Stack Truth &amp; Team Review (Current)</h3>
+          <p>Verify upstream stack details, share the unified Season 23 Proposal Portal with Senate &amp; site maintainer, and gather votes on the 10 free capabilities.</p>
+        </article>
+        <article class="gate-card">
+          <div class="gc-top"><span class="badge b-mint">GATE B</span><span class="gc-st">Phase 0 -&gt; 1</span></div>
+          <h3>Scope Sign-Off &amp; Local Sandbox Approval</h3>
+          <p>Organizers confirm keep/write-off calls, pick optional visual direction (or skip), and approve the local 3-clone sandbox paths.</p>
+        </article>
+        <article class="gate-card">
+          <div class="gc-top"><span class="badge b-mint">GATE C</span><span class="gc-st">Phase 1</span></div>
+          <h3>Phase 1 Cleanup PRs Rehearsed in Clean Clone</h3>
+          <p>Apply PR #1A (6 safety fixes), PR #1B (4 stats fixes), PR #1C (S23 copy/links), and PR #1D (mobile/contrast); verify MySQL migrations, unit tests, and clean merge rehearsal.</p>
+        </article>
+        <article class="gate-card">
+          <div class="gc-top"><span class="badge b-mint">GATE D</span><span class="gc-st">Phase 2 (Parallel)</span></div>
+          <h3>Optional Phase 2 Visual Refresh Behind Dev Flag</h3>
+          <p>Implement approved theme in ld2l.less + core Dust templates without touching routes, Steam OAuth, or Socket.io draft; approve desktop + 375px renders.</p>
+        </article>
+        <article class="gate-card">
+          <div class="gc-top"><span class="badge b-mint">GATE E</span><span class="gc-st">Phase 3 (Parallel)</span></div>
+          <h3>Shadow Match Weekend Dry-Run (Zero Live Writes)</h3>
+          <p>Run approved $0 automation adapters (OpenDota + STRATZ fallback, Match-ID Fault Tree) in shadow mode over one full weekend comparing expected vs observed results.</p>
+        </article>
+        <article class="gate-card">
+          <div class="gc-top"><span class="badge b-mint">GATE F</span><span class="gc-st">Launch</span></div>
+          <h3>Per-PR Acceptance Packet &amp; Authorized Submission</h3>
+          <p>Deliver concise test evidence, rehearsal diff, and rollback notes for organizer sign-off; only then open small, one-topic PRs against gmalysa/ld2l.</p>
+        </article>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>Optional Team Visibility Options ($0 Free-Tier Only)</h2>
+      <p class="lead">Keeping everything zero-cost and completely separate from any personal domains or unrelated Cloudflare accounts:</p>
+      <ul style="margin:0;padding-left:18px;color:#dbe6ee;font-size:13.3px;">
+        <li style="margin-bottom:6px;"><strong>Free GitHub Projects Kanban:</strong> If the maintainer enables it (or on an approved staging fork), links directly to real GitHub Issues &amp; PRs for public read-only progress tracking.</li>
+        <li><strong>Free GitHub Pages Preview Portal:</strong> Hosts these exact whitelabeled static HTML pages at a single 1-tap mobile URL for Discord without asking players to download HTML files.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="tab-github" class="tab-pane">
+    <div class="panel">
+      <h2>Live Open Issues &amp; Pull Requests — <code>gmalysa/ld2l</code></h2>
+      <p class="lead">Pulled directly from GitHub’s public read-only API at <strong>2026-12-22 11:26</strong> (Upstream HEAD: <code>f9ad224</code> — <em>version fix (#42)</em>, 2026-07-23). Zero pushes or comments made.</p>
+      <div class="tscroll">
+        <table class="tbl">
+          <thead><tr><th style="width:70px;">#</th><th style="width:110px;">Type</th><th>Title</th><th style="width:120px;">Author</th><th style="width:105px;">Updated</th><th>Connection to Season 23 Proposal</th></tr></thead>
+          <tbody>
+        <tr data-kind="pr">
+          <td class="mono"><a href="https://github.com/gmalysa/ld2l/pull/38" target="_blank" rel="noopener"><strong>#38</strong></a></td>
+          <td><span class="badge b-ind">OPEN PR</span></td>
+          <td><a href="https://github.com/gmalysa/ld2l/pull/38" target="_blank" rel="noopener"><strong>Update rules.md, this one is if BM tipping is acceptable.</strong></a></td>
+          <td class="mono">refleksy</td>
+          <td class="mono">2024-04-17</td>
+          <td>Open community PR (rules.md BM tipping option B) — leave untouched for Senate/maintainer.</td>
+        </tr>
+        <tr data-kind="pr">
+          <td class="mono"><a href="https://github.com/gmalysa/ld2l/pull/37" target="_blank" rel="noopener"><strong>#37</strong></a></td>
+          <td><span class="badge b-ind">OPEN PR</span></td>
+          <td><a href="https://github.com/gmalysa/ld2l/pull/37" target="_blank" rel="noopener"><strong>Update rules.md, this one is if BM tipping is BM. </strong></a></td>
+          <td class="mono">refleksy</td>
+          <td class="mono">2024-04-17</td>
+          <td>Open community PR (rules.md BM tipping option A) — leave untouched for Senate/maintainer.</td>
+        </tr>
+        <tr data-kind="pr">
+          <td class="mono"><a href="https://github.com/gmalysa/ld2l/pull/36" target="_blank" rel="noopener"><strong>#36</strong></a></td>
+          <td><span class="badge b-ind">OPEN PR</span></td>
+          <td><a href="https://github.com/gmalysa/ld2l/pull/36" target="_blank" rel="noopener"><strong>Compatibility changes for Showdown versions 2 and up</strong></a></td>
+          <td class="mono">trevordell</td>
+          <td class="mono">2023-02-20</td>
+          <td>Open community PR (Showdown v2+ compat) — leave untouched for maintainer.</td>
+        </tr>
+        <tr data-kind="issue">
+          <td class="mono"><a href="https://github.com/gmalysa/ld2l/issues/27" target="_blank" rel="noopener"><strong>#27</strong></a></td>
+          <td><span class="badge b-amber">OPEN ISSUE</span></td>
+          <td><a href="https://github.com/gmalysa/ld2l/issues/27" target="_blank" rel="noopener"><strong>matchmaking generates empty matches for byes</strong></a></td>
+          <td class="mono">gmalysa</td>
+          <td class="mono">2019-03-11</td>
+          <td>Explains blank &#x27;vs.&#x27; bye rows seen in live S22 audit; clean up in schedule/matches.</td>
+        </tr>
+        <tr data-kind="issue">
+          <td class="mono"><a href="https://github.com/gmalysa/ld2l/issues/25" target="_blank" rel="noopener"><strong>#25</strong></a></td>
+          <td><span class="badge b-amber">OPEN ISSUE</span></td>
+          <td><a href="https://github.com/gmalysa/ld2l/issues/25" target="_blank" rel="noopener"><strong>Inhouse Lobby Sync Does Not Include All Picks</strong></a></td>
+          <td class="mono">gmalysa</td>
+          <td class="mono">2019-01-05</td>
+          <td>Connects to Phase 3 OpenDota lobby result sync improvements.</td>
+        </tr>
+        <tr data-kind="issue">
+          <td class="mono"><a href="https://github.com/gmalysa/ld2l/issues/23" target="_blank" rel="noopener"><strong>#23</strong></a></td>
+          <td><span class="badge b-amber">OPEN ISSUE</span></td>
+          <td><a href="https://github.com/gmalysa/ld2l/issues/23" target="_blank" rel="noopener"><strong>use slug urls for news</strong></a></td>
+          <td class="mono">gmalysa</td>
+          <td class="mono">2018-09-23</td>
+          <td>Connects to PR #1C moving homepage announcements cleanly to /news.</td>
+        </tr>
+        <tr data-kind="issue">
+          <td class="mono"><a href="https://github.com/gmalysa/ld2l/issues/12" target="_blank" rel="noopener"><strong>#12</strong></a></td>
+          <td><span class="badge b-amber">OPEN ISSUE</span></td>
+          <td><a href="https://github.com/gmalysa/ld2l/issues/12" target="_blank" rel="noopener"><strong>Scheduling support</strong></a></td>
+          <td class="mono">a-tiller</td>
+          <td class="mono">2018-02-02</td>
+          <td>Connects to Season 23 dated calendar, reschedule clarity &amp; EU DST notes.</td>
+        </tr>
+        <tr data-kind="issue">
+          <td class="mono"><a href="https://github.com/gmalysa/ld2l/issues/10" target="_blank" rel="noopener"><strong>#10</strong></a></td>
+          <td><span class="badge b-amber">OPEN ISSUE</span></td>
+          <td><a href="https://github.com/gmalysa/ld2l/issues/10" target="_blank" rel="noopener"><strong>Testing Framework</strong></a></td>
+          <td class="mono">gmalysa</td>
+          <td class="mono">2018-02-01</td>
+          <td>Connects to Phase 1/3 automated unit tests (node --test) &amp; GitHub Actions CI.</td>
+        </tr></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab-milestones" class="tab-pane">
+    <div class="panel">
+      <h2>Proposal Changelog &amp; Verified Milestones</h2>
+      <p class="lead">Summary of completed preparation, verified audits, and reversible workspace cleanup prior to team review:</p>
+      
+        <article class="rec-card">
+          <div class="rc-head">
+            <span class="badge b-mint">2026-12-22</span>
+            <h3>Unified Sidebar Proposal Portal + 57 Obsolete/Duplicate Scripts Quarantined</h3>
+          </div>
+          <div class="rc-grid">
+            <div><span class="rc-k">What Changed</span><p>Reversibly quarantined 44 exact duplicate copies, 7 legacy pay/gold/tier scripts, and 6 unrelated Deadlock scripts (545 unique scripts remaining; 0 duplicates), enforced strict $0 free-tier tooling with zero external portfolio overlap, and rebuilt the proposal into one unified left-sidebar portal with persistent back navigation.</p></div>
+            <div><span class="rc-k">Current State</span><p>100% whitelabeled proposal portal ready for team review; zero live pushes, PRs, or deployments made.</p></div>
+            <div><span class="rc-k">Next Step</span><p>Review Phase 1 cleanup scope, vote on #1–#10 free capabilities, and choose 1 quick-win sandbox demo to inspect.</p></div>
+            <div><span class="rc-k">Files Updated</span><p class="mono" style="font-size:12px;">LD2L_PROPOSAL.html, LD2L_WEBSITE_REVIEW_AND_PROPOSAL.html, LD2L_SEASON23_SITE_DRAFT.html, LD2L_VISUAL_DIRECTIONS.html, LD2L_CAPABILITY_VOTE_CATALOG.html, LD2L_PROPOSED_BOARD.html</p></div>
+          </div>
+        </article>
+        <article class="rec-card">
+          <div class="rc-head">
+            <span class="badge b-mint">2026-12-22</span>
+            <h3>Official LD2L Crest Embedded &amp; Non-Commercial Policy Locked</h3>
+          </div>
+          <div class="rc-grid">
+            <div><span class="rc-k">What Changed</span><p>Embedded the official ld2l.org graduation-cap-and-Dota emblem across both interactive visual prototypes and formally removed all legacy paywalls, paid tiers, and paid cloud budget assumptions.</p></div>
+            <div><span class="rc-k">Current State</span><p>All previews reflect a 100% free, non-commercial community league identity.</p></div>
+            <div><span class="rc-k">Next Step</span><p>Decide whether to publish the static read-only preview pages on free GitHub Pages for 1-tap Discord phone access.</p></div>
+            <div><span class="rc-k">Files Updated</span><p class="mono" style="font-size:12px;">LD2L_SEASON23_SITE_DRAFT.html, LD2L_VISUAL_DIRECTIONS.html, LD2L_CAPABILITY_VOTE_CATALOG.html</p></div>
+          </div>
+        </article>
+        <article class="rec-card">
+          <div class="rc-head">
+            <span class="badge b-mint">2026-12-21</span>
+            <h3>20-View Live Site Audit, Native Vector 8-Team Bracket &amp; Staged Backend Fixes</h3>
+          </div>
+          <div class="rc-grid">
+            <div><span class="rc-k">What Changed</span><p>Audited 20 desktop/mobile views of ld2l.org, verified the Dec 21 Senate 2027 calendar (4.5K cap, Draft Feb 7, Easter Bye Mar 28), built a native vector 8-team double-elimination SVG bracket, and staged 10 isolated backend/stats fixes with unit tests.</p></div>
+            <div><span class="rc-k">Current State</span><p>Verified in isolation with zero changes to live ld2l.org or gmalysa/ld2l.</p></div>
+            <div><span class="rc-k">Next Step</span><p>Share proposal packet for Senate and maintainer sign-off before cloning upstream locally.</p></div>
+            <div><span class="rc-k">Files Updated</span><p class="mono" style="font-size:12px;">LD2L_WEBSITE_REVIEW_AND_PROPOSAL.html, LD2L_SEASON23_SITE_DRAFT.html, staging_patches/ld2l-fixes.patch</p></div>
+          </div>
+        </article>
+    </div>
+  </section>
+</main>
+
+<script>
+const STORAGE_KEY = 'ld2l_proposed_board_v2';
+
+function showTab(name, btn) {
+  document.querySelectorAll('.tab-pane').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+  const target = document.getElementById('tab-' + name);
+  if (target) target.classList.add('active');
+  if (btn) btn.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function recount() {
+  ['gate', 'next', 'backlog', 'done'].forEach(col => {
+    const el = document.getElementById('col-' + col);
+    if (!el) return;
+    const n = el.querySelectorAll('.k-card:not([style*="display: none"])').length;
+    const cnt = document.getElementById('cnt-' + col);
+    if (cnt) cnt.textContent = n;
+    const kpi = document.getElementById('kpi-' + col);
+    if (kpi) kpi.textContent = el.querySelectorAll('.k-card').length;
+  });
+}
+
+function saveState() {
+  const map = {};
+  document.querySelectorAll('.k-card').forEach(c => { map[c.dataset.id] = c.dataset.status; });
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(map)); } catch (_) {}
+}
+
+function moveCard(id, newStatus) {
+  const card = document.querySelector(`.k-card[data-id="${id}"]`);
+  const dest = document.getElementById('col-' + newStatus);
+  if (!card || !dest) return;
+  card.dataset.status = newStatus;
+  dest.appendChild(card);
+  saveState();
+  recount();
+}
+
+function hydrateState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return;
+    const map = JSON.parse(raw);
+    Object.keys(map).forEach(id => {
+      const card = document.querySelector(`.k-card[data-id="${id}"]`);
+      const sel = card && card.querySelector('.kc-move');
+      if (card && sel && map[id] !== card.dataset.status) {
+        sel.value = map[id];
+        moveCard(id, map[id]);
+      }
+    });
+  } catch (_) {}
+}
+
+function resetBoard() {
+  try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}
+  location.reload();
+}
+
+function filterKanban() {
+  const q = (document.getElementById('kSearch').value || '').trim().toLowerCase();
+  document.querySelectorAll('.k-card').forEach(c => {
+    c.style.display = (!q || (c.dataset.search || '').includes(q)) ? '' : 'none';
+  });
+  recount();
+}
+
+function exportBoardNote(btn) {
+  const groups = { gate: [], next: [], backlog: [], done: [] };
+  document.querySelectorAll('.k-card').forEach(c => {
+    groups[c.dataset.status].push(c.dataset.id + ' ' + c.querySelector('h4').textContent);
+  });
+  const txt = [
+    'LD2L Season 23 Proposed Board Summary:',
+    `- Awaiting Sign-Off (${groups.gate.length}): ${groups.gate.join('; ')}`,
+    `- Phase 1 Recommended (${groups.next.length}): ${groups.next.join('; ')}`,
+    `- Phase 2-3 Optional (${groups.backlog.length}): ${groups.backlog.join('; ')}`,
+    `- Prep Completed (${groups.done.length}): ${groups.done.join('; ')}`,
+  ].join('\n');
+  const old = btn.textContent;
+  const done = () => { btn.textContent = 'Copied Summary!'; setTimeout(() => btn.textContent = old, 1600); };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(done).catch(done);
+  } else {
+    done();
+  }
+}
+
+hydrateState();
+const initHash = (window.location.hash || '').replace('#', '');
+if (initHash && document.getElementById('tab-' + initHash)) {
+  const btn = document.querySelector(`.tab-btn[onclick*="'${initHash}'"]`);
+  showTab(initHash, btn);
+}
+
+function toggleArchiveCols(checked) {
+  document.body.classList.toggle('show-archive', checked);
+  const kb = document.querySelector('.kanban');
+  if (kb) kb.classList.toggle('show-done', checked);
+  const pill = document.getElementById('viewModePill');
+  if (pill) pill.textContent = checked ? 'Full View: Including Completed & Changelog' : 'Default View: Active Decisions & Branches Only';
+  if (!checked) {
+    const ms = document.getElementById('tab-milestones');
+    if (ms && ms.classList.contains('active')) {
+      showTab('kanban', document.querySelector('.tab-btn'));
+    }
+  }
+}
+
+/* Smart return link: returns to V2 Editor if user navigated from Editor, else clean V2 (which also has 1-click Edit toggle) */
+(function() {
+  var q = new URLSearchParams(window.location.search);
+  var ref = document.referrer || '';
+  var fromEd = q.get('from') === 'editor' || ref.indexOf('LD2L_PROPOSAL_V2_EDITOR.html') !== -1;
+  var back = document.getElementById('v2BackLink');
+  if (back && fromEd) {
+    back.href = './LD2L_PROPOSAL_V2_EDITOR.html';
+    back.textContent = '← Back to V2 Editor';
+  }
+})();
+</script>
+</body>
+</html>
