@@ -629,6 +629,44 @@ html[data-theme="heritage-daylight"] .tag-hdr { background: #dcfce7; color: #166
   margin: 18px 0 10px; padding-top: 16px; border-top: 1px solid #cbd5e1;
 }
 
+
+/* IH26_UPGRADE_START */
+.rail-subgrp { display: flex; flex-direction: column; gap: 2px; overflow: hidden; }
+.rail-subgrp.collapsed { display: none; }
+.rail-subbtn { padding-left: 26px !important; font-size: 12.6px !important; opacity: 0.92; justify-content: space-between; }
+.rail-caret { font-size: 11px; opacity: 0.78; transition: transform .15s ease; }
+.rail-caret.closed { transform: rotate(-90deg); }
+.q-badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  background: rgba(153,213,201,0.2); color: #99d5c9; border: 1px solid rgba(153,213,201,0.45);
+  border-radius: 999px; padding: 1px 7px; font-size: 10.5px; font-weight: 800; font-family: var(--mono);
+}
+.ih-persist-bar {
+  display: none; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  background: linear-gradient(90deg, #1b2f35 0%, #243647 100%);
+  border: 1px solid rgba(153,213,201,0.55); border-radius: 10px; padding: 9px 14px; margin-bottom: 14px;
+  color: #e6edf3; font-size: 13px; box-shadow: 0 6px 18px rgba(0,0,0,.22);
+}
+.ih-persist-bar.show { display: flex; }
+.ih-tabs { display: flex; gap: 7px; flex-wrap: wrap; margin-bottom: 14px; }
+.ih-tab {
+  background: rgba(255,255,255,0.08); color: #dce7ee; border: 1px solid rgba(153,213,201,0.28);
+  border-radius: 8px; padding: 7px 14px; font-size: 13px; font-weight: 700; cursor: pointer;
+}
+.ih-tab:hover { border-color: var(--mint); color: #fff; }
+.ih-tab.active { background: var(--mint); color: #16242b; border-color: var(--mint); }
+.ih-subpane { display: none; }
+.ih-subpane.active { display: block; }
+.q-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin: 12px 0; }
+.q-slot {
+  background: #f4f7fa; border: 1px solid #d5dfe7; border-radius: 8px; padding: 8px 11px;
+  display: flex; align-items: center; justify-content: space-between; font-size: 13px; color: #1e293b;
+}
+.q-slot.filled { background: #eaf7f3; border-color: #99d5c9; }
+.q-slot.you { background: #ebe9f8; border-color: #645e9d; font-weight: 700; }
+@media (max-width: 680px) { .q-grid { grid-template-columns: 1fr; } }
+/* IH26_UPGRADE_END */
+
 </style>
 </head>
 <body>
@@ -650,12 +688,15 @@ html[data-theme="heritage-daylight"] .tag-hdr { background: #dcfce7; color: #166
     <button type="button" class="rail-btn" data-go="rules" onclick="goPage('rules')">Rules</button>
     <button type="button" class="rail-btn" data-go="seasons" onclick="goPage('seasons')">Past Seasons</button>
     <div class="rail-grp">Active Now</div>
-    <button type="button" class="rail-btn" data-go="inhouses" onclick="goPage('inhouses')"><span><i class="mint-dot"></i>January Inhouses</span></button>
-    <!-- LD2L_MIRROR_PATCH_START: 1-to-1 live sidebar_season_item links -->
-    <button type="button" class="rail-btn" style="padding-left:26px;font-size:12.6px;opacity:.88;" onclick="goPage('inhouses')">Leaderboard</button>
-    <button type="button" class="rail-btn" style="padding-left:26px;font-size:12.6px;opacity:.88;" onclick="goPage('inhouses')">Match History</button>
-    <button type="button" class="rail-btn" style="padding-left:26px;font-size:12.6px;opacity:.88;" onclick="goPage('inhouses')">Queue</button>
-    <!-- LD2L_MIRROR_PATCH_END -->
+    <button type="button" class="rail-btn" id="ihToggleBtn" data-go="inhouses" onclick="toggleIhGroup()" aria-expanded="true">
+      <span><i class="mint-dot"></i>Inhouse 26</span>
+      <span class="rail-caret" id="ihCaret">▾</span>
+    </button>
+    <div class="rail-subgrp" id="ihSubGrp">
+      <button type="button" class="rail-btn rail-subbtn" data-ih="leaderboard" onclick="openIhTab('leaderboard')"><span>Leaderboard</span><span style="opacity:.65;font-size:11px;">66</span></button>
+      <button type="button" class="rail-btn rail-subbtn" data-ih="matches" onclick="openIhTab('matches')"><span>Match History</span><span style="opacity:.65;font-size:11px;">34</span></button>
+      <button type="button" class="rail-btn rail-subbtn" data-ih="queue" onclick="openIhTab('queue')"><span>Queue</span><span class="q-badge" id="railQBadge">7/10</span></button>
+    </div>
     <div class="rail-grp">Season 23 (2027)</div>
     <button type="button" class="rail-btn" data-go="signups" onclick="goPage('signups')">Signups</button>
     <button type="button" class="rail-btn" data-go="teams" onclick="goPage('teams')">Teams</button>
@@ -680,7 +721,9 @@ html[data-theme="heritage-daylight"] .tag-hdr { background: #dcfce7; color: #166
       <button type="button" class="nav-link" data-go="about" onclick="goPage('about')">About</button>
       <button type="button" class="nav-link" data-go="rules" onclick="goPage('rules')">Rules</button>
       <button type="button" class="nav-link" data-go="seasons" onclick="goPage('seasons')">Past Seasons</button>
-      <button type="button" class="nav-link" data-go="inhouses" onclick="goPage('inhouses')">January Inhouses</button>
+      <button type="button" class="nav-link" data-go="inhouses" onclick="openIhTab('leaderboard')">Inhouse 26 · Leaderboard</button>
+      <button type="button" class="nav-link" onclick="openIhTab('matches')">Inhouse 26 · Match History</button>
+      <button type="button" class="nav-link" onclick="openIhTab('queue')">Inhouse 26 · Queue</button>
       <button type="button" class="nav-link" data-go="signups" onclick="goPage('signups')">Signups</button>
       <button type="button" class="nav-link" data-go="teams" onclick="goPage('teams')">Teams</button>
       <button type="button" class="nav-link" data-go="schedule" onclick="goPage('schedule')">Schedule</button>
@@ -719,7 +762,7 @@ html[data-theme="heritage-daylight"] .tag-hdr { background: #dcfce7; color: #166
 
           <div class="cta-row">
             <button type="button" class="btn-primary" onclick="window.open('https://discord.gg/kwTmcub','_blank')">Join LD2L Discord</button>
-            <button type="button" class="btn-secondary" onclick="goPage('inhouses')">January Inhouses (Sun 5 PM ET)</button>
+            <button type="button" class="btn-secondary" onclick="openIhTab('queue')">Inhouse 26 Queue (Sun 5 PM ET)</button>
           </div>
 
           <button type="button" class="archive-btn" onclick="goPage('news')">Past Announcements Archive (/news) →</button>
@@ -1492,45 +1535,84 @@ html[data-theme="heritage-daylight"] .tag-hdr { background: #dcfce7; color: #166
     <section id="page-inhouses" class="view-pane">
       <div class="page-hdr">
         <div>
-          <h2>January Inhouses (2027 Pre-Season)</h2>
-          <p>Scheduled Sunday lobbies at regular league time (plus weeknight queues) to keep off-season downtime low ahead of Draft Day (Sun, Feb 7, 2027).</p>
+          <h2>Inhouse 26 (Season 55 · Live Data Mirror)</h2>
+          <p>Browse Leaderboard &amp; Match History <strong>without ever leaving the Queue</strong> — your spot stays active across every tab and sidebar link.</p>
         </div>
-        <span class="tag tag-hdr">SUNDAYS · 5:00 PM EASTERN</span>
+        <span class="tag tag-hdr" id="ihTopStatus">66 Players · 34 Matches</span>
       </div>
 
-      <div class="stat-strip">
-        <div class="stat-box"><div class="sb-k">Scheduled Lobbies</div><div class="sb-v">Sundays 5 PM ET</div><div class="sb-s">5 Sundays in Jan + weeknights</div></div>
-        <div class="stat-box"><div class="sb-k">Proposed Scoring</div><div class="sb-v">1000 (+25 / -20)</div><div class="sb-s">Per-season (preserves old ICSS)</div></div>
-        <div class="stat-box"><div class="sb-k">Min Games to Qualify</div><div class="sb-v">8–10 Games</div><div class="sb-s">Prevents 3–0 rank camping</div></div>
-        <div class="stat-box"><div class="sb-k">Top Finish Reward</div><div class="sb-v">Discord Role</div><div class="sb-s">Special leaderboard color</div></div>
-      </div>
-
-      <div class="white-panel">
-        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;">
-          <h3 style="margin:0;font-size:17px;">January 2027 Inhouse Leaderboard</h3>
-          <button type="button" class="btn-primary" style="padding:8px 16px;font-size:13px;" onclick="showToast('Links to authenticated Steam Queue at /seasons/:id/inhouses.')">Sign in with Steam to Join Queue</button>
-        </div>
-        <div class="empty-state">
-          <h4>Awaiting First January Lobby</h4>
-          <p>Once the January Inhouse season opens in Discord, completed lobbies populate games played, Win-Loss record, points (starting at 1000, +25 win / -20 loss), and qualification status (8–10 game minimum across Sunday multi-game sessions and weeknight queues).</p>
+      <div class="ih-persist-bar" id="ihPersistBar">
+        <span><i class="mint-dot"></i><strong>You are IN Queue</strong> (<span id="barQCount">8/10</span> players) — browsing other tabs will <em>not</em> drop your spot.</span>
+        <div style="display:flex;gap:8px;">
+          <button type="button" class="btn-secondary" style="padding:5px 11px;font-size:12px;" onclick="openIhTab('queue')">Return to Queue</button>
+          <button type="button" class="btn-primary" style="padding:5px 11px;font-size:12px;background:#b91c1c;" onclick="toggleQueue()">Leave Queue</button>
         </div>
       </div>
 
-      <div class="white-panel">
-        <h3 style="margin:0 0 6px;font-size:16px;">Previous Inhouse 26 Reference (Completed · 66 Unique Players)</h3>
-        <p style="margin:0 0 12px;font-size:13px;color:var(--dim);">Top finished records from live <code>ld2l.org/seasons/55/leaderboard</code> (showing why minimum games played matters cleanly on the new board):</p>
-        <div class="tscroll">
-          <table class="ld-table">
-            <thead><tr><th class="num">#</th><th>Player</th><th class="num">Record</th><th class="num">Games</th><th class="num">Legacy ICSS <button type="button" class="info-btn" onclick="showToast('ICSS = Legacy Inhouse Confidence-Scaled Score used in past inhouse seasons.')" aria-label="Explain ICSS">i</button></th></tr></thead>
-            <tbody>
-              <tr><td class="num">1</td><td><strong>Winkx</strong></td><td class="num">14 - 2</td><td class="num">16</td><td class="num">3.50</td></tr>
-              <tr><td class="num">2</td><td><strong>Coplice</strong></td><td class="num">6 - 2</td><td class="num">8</td><td class="num">2.25</td></tr>
-              <tr><td class="num">3</td><td><strong>Kyhua</strong></td><td class="num">7 - 5</td><td class="num">12</td><td class="num">2.09</td></tr>
-              <tr><td class="num">4</td><td><strong>EpiPen</strong></td><td class="num">4 - 2</td><td class="num">6</td><td class="num">1.72</td></tr>
-              <tr><td class="num">5</td><td><strong>notHunter</strong></td><td class="num">3 - 1</td><td class="num">4</td><td class="num">1.50</td></tr>
-              <tr><td class="num">6</td><td><strong>JBay7</strong></td><td class="num">3 - 1</td><td class="num">4</td><td class="num">1.50</td></tr>
-            </tbody>
-          </table>
+      <div class="ih-tabs" role="tablist">
+        <button type="button" class="ih-tab active" data-ihtab="leaderboard" onclick="openIhTab('leaderboard')">Leaderboard (66)</button>
+        <button type="button" class="ih-tab" data-ihtab="matches" onclick="openIhTab('matches')">Match History (34)</button>
+        <button type="button" class="ih-tab" data-ihtab="queue" onclick="openIhTab('queue')">Live Queue <span class="q-badge" id="tabQBadge" style="margin-left:4px;">7/10</span></button>
+      </div>
+
+      <div class="ih-subpane active" id="ih-pane-leaderboard">
+        <div class="white-panel">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
+            <strong style="font-size:15px;color:#0f172a;">Inhouse 26 Leaderboard (Real ld2l.org/seasons/55 Data)</strong>
+            <input type="search" id="ihLbSearch" placeholder="Search player..." oninput="renderIhLb()" style="padding:6px 11px;border:1px solid #cbd5e1;border-radius:8px;font-size:13px;min-width:190px;">
+          </div>
+          <div class="tbl-wrap">
+            <table class="ld-table">
+              <thead>
+                <tr>
+                  <th style="cursor:pointer;" onclick="sortIhLb('rank')"># ⇅</th>
+                  <th>Player</th>
+                  <th style="cursor:pointer;" onclick="sortIhLb('games')">Games ⇅</th>
+                  <th>Record</th>
+                  <th style="cursor:pointer;" onclick="sortIhLb('wr')">Win % ⇅</th>
+                  <th style="cursor:pointer;" onclick="sortIhLb('icss')">ICSS ⇅</th>
+                </tr>
+              </thead>
+              <tbody id="ihLbBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="ih-subpane" id="ih-pane-matches">
+        <div class="white-panel">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
+            <strong style="font-size:15px;color:#0f172a;">Inhouse 26 Match History (34 Played Matches)</strong>
+            <input type="search" id="ihMhSearch" placeholder="Filter match ID..." oninput="renderIhMh()" style="padding:6px 11px;border:1px solid #cbd5e1;border-radius:8px;font-size:13px;min-width:180px;">
+          </div>
+          <div class="tbl-wrap">
+            <table class="ld-table">
+              <thead>
+                <tr>
+                  <th>Match ID</th>
+                  <th>Radiant</th>
+                  <th>vs.</th>
+                  <th>Dire</th>
+                  <th>Live Report</th>
+                </tr>
+              </thead>
+              <tbody id="ihMhBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="ih-subpane" id="ih-pane-queue">
+        <div class="white-panel">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px;">
+            <div>
+              <strong style="font-size:16px;color:#0f172a;">Inhouse 26 Lobby Queue (<span id="qCountBig">7</span>/10)</strong>
+              <div style="font-size:13px;color:#475569;">Interactive preview: join the queue, then click <strong>Leaderboard</strong> or <strong>Match History</strong> — your spot stays locked!</div>
+            </div>
+            <button type="button" class="btn-primary" id="qActionBtn" onclick="toggleQueue()">Join Queue</button>
+          </div>
+          <div class="q-grid" id="qGrid"></div>
+          <p style="margin:8px 0 0;font-size:12.4px;color:#64748b;">On live <code>ld2l.org</code>, keeping the socket.io queue state mounted in a persistent app shell/tab stops players from dropping queue every time they check Leaderboard or Match History.</p>
         </div>
       </div>
     </section>
@@ -2433,12 +2515,12 @@ function tick(now) {
 
 document.documentElement.dataset.autodim = 'on';
 ['off', 'subtle', 'rich'].forEach(m => {
-  document.getElementById('fx-' + m).classList.toggle('active', m === fxMode);
+  document.getElementById('fx-' + m)?.classList.toggle('active', m === fxMode);
 });
 seedParticles();
 function syncDockForWidth() {
   if (window.innerWidth <= 860) {
-    document.getElementById('fxDock').classList.add('collapsed');
+    document.getElementById('fxDock')?.classList.add('collapsed');
     if (document.getElementById('dockToggle')) document.getElementById('dockToggle').textContent = 'Layout & FX ▴';
   }
 }
@@ -2457,6 +2539,7 @@ function toggleMobNav(forceClose) {
 
 function toggleDock() {
   const dock = document.getElementById('fxDock');
+  if (!dock) return;
   const col = dock.classList.toggle('collapsed');
   if (document.getElementById('dockToggle')) document.getElementById('dockToggle').textContent = col ? 'Preview Options ▴' : 'Hide Bar';
 }
@@ -2464,7 +2547,7 @@ function toggleDock() {
 function setTheme(name) {
   document.documentElement.dataset.theme = name;
   ['heritage-fx', 'heritage-daylight', 'heritage-topnav'].forEach(t => {
-    document.getElementById('th-' + t).classList.toggle('active', t === name);
+    document.getElementById('th-' + t)?.classList.toggle('active', t === name);
   });
   seedParticles();
 }
@@ -2472,7 +2555,7 @@ function setTheme(name) {
 function setFxMode(mode) {
   fxMode = mode;
   ['off', 'subtle', 'rich'].forEach(m => {
-    document.getElementById('fx-' + m).classList.toggle('active', m === mode);
+    document.getElementById('fx-' + m)?.classList.toggle('active', m === mode);
   });
   seedParticles();
 }
@@ -2481,6 +2564,7 @@ function toggleAutoDim() {
   const cur = document.documentElement.dataset.autodim === 'on';
   document.documentElement.dataset.autodim = cur ? 'off' : 'on';
   const btn = document.getElementById('btn-autodim');
+  if (!btn) return;
   btn.textContent = cur ? 'Auto-Dim: OFF' : 'Auto-Dim: ON';
   btn.classList.toggle('active', !cur);
 }
@@ -2541,6 +2625,130 @@ function filterWeeks(mode, btn) {
 filterWeeks('w1', document.querySelector('#weekPillGroup .fpill.active'));
 const _initPage = (window.location.hash || '').replace('#', '').trim();
 if (_initPage && document.getElementById('page-' + _initPage)) { goPage(_initPage); }
+
+
+/* IH26_UPGRADE_JS_START */
+const IH_LB = [{"rank": 1, "name": "Winkx", "href": "https://ld2l.org/profile/76561198148627125", "record": "14 - 2", "w": 14, "l": 2, "games": 16, "wr": 87.5, "icss": 3.5}, {"rank": 2, "name": "Coplice", "href": "https://ld2l.org/profile/76561198002566299", "record": "6 - 2", "w": 6, "l": 2, "games": 8, "wr": 75.0, "icss": 2.25}, {"rank": 3, "name": "Kyhua", "href": "https://ld2l.org/profile/76561198147483944", "record": "7 - 5", "w": 7, "l": 5, "games": 12, "wr": 58.3, "icss": 2.09}, {"rank": 4, "name": "EpiPen", "href": "https://ld2l.org/profile/76561198000266234", "record": "4 - 2", "w": 4, "l": 2, "games": 6, "wr": 66.7, "icss": 1.72}, {"rank": 5, "name": "notHunter", "href": "https://ld2l.org/profile/76561198064970308", "record": "3 - 1", "w": 3, "l": 1, "games": 4, "wr": 75.0, "icss": 1.5}, {"rank": 6, "name": "JBay7", "href": "https://ld2l.org/profile/76561198141833531", "record": "3 - 1", "w": 3, "l": 1, "games": 4, "wr": 75.0, "icss": 1.5}, {"rank": 7, "name": "Charlie Wang", "href": "https://ld2l.org/profile/76561198255729466", "record": "3 - 1", "w": 3, "l": 1, "games": 4, "wr": 75.0, "icss": 1.5}, {"rank": 8, "name": "w4tkins", "href": "https://ld2l.org/profile/76561197960386189", "record": "2 - 0", "w": 2, "l": 0, "games": 2, "wr": 100.0, "icss": 1.0}, {"rank": 9, "name": "pvcpipe", "href": "https://ld2l.org/profile/76561197973340781", "record": "3 - 1", "w": 3, "l": 1, "games": 4, "wr": 75.0, "icss": 1.5}, {"rank": 10, "name": "Jumpman", "href": "https://ld2l.org/profile/76561197961520786", "record": "2 - 1", "w": 2, "l": 1, "games": 3, "wr": 66.7, "icss": 1.06}, {"rank": 11, "name": "teddy crispin", "href": "https://ld2l.org/profile/76561198060733920", "record": "10 - 9", "w": 10, "l": 9, "games": 19, "wr": 52.6, "icss": 2.24}, {"rank": 12, "name": "moon river", "href": "https://ld2l.org/profile/76561198299729966", "record": "11 - 10", "w": 11, "l": 10, "games": 21, "wr": 52.4, "icss": 2.3}, {"rank": 13, "name": "Slashely", "href": "https://ld2l.org/profile/76561198080170741", "record": "7 - 6", "w": 7, "l": 6, "games": 13, "wr": 53.8, "icss": 1.99}, {"rank": 14, "name": "armiemann", "href": "https://ld2l.org/profile/76561198082759973", "record": "1 - 0", "w": 1, "l": 0, "games": 1, "wr": 100.0, "icss": 0.0}, {"rank": 15, "name": "Gallo", "href": "https://ld2l.org/profile/76561198133566649", "record": "1 - 0", "w": 1, "l": 0, "games": 1, "wr": 100.0, "icss": 0.0}, {"rank": 16, "name": "GRaff", "href": "https://ld2l.org/profile/76561198045664084", "record": "2 - 1", "w": 2, "l": 1, "games": 3, "wr": 66.7, "icss": 1.06}, {"rank": 17, "name": "Bluejay", "href": "https://ld2l.org/profile/76561198182094102", "record": "3 - 2", "w": 3, "l": 2, "games": 5, "wr": 60.0, "icss": 1.39}, {"rank": 18, "name": "Oblivion Knight", "href": "https://ld2l.org/profile/76561198055368460", "record": "1 - 0", "w": 1, "l": 0, "games": 1, "wr": 100.0, "icss": 0.0}, {"rank": 19, "name": "Sanguivulpes", "href": "https://ld2l.org/profile/76561198045925500", "record": "1 - 0", "w": 1, "l": 0, "games": 1, "wr": 100.0, "icss": 0.0}, {"rank": 20, "name": "Zomn", "href": "https://ld2l.org/profile/76561198025797148", "record": "1 - 0", "w": 1, "l": 0, "games": 1, "wr": 100.0, "icss": 0.0}, {"rank": 21, "name": "Meph", "href": "https://ld2l.org/profile/76561198390454673", "record": "4 - 3", "w": 4, "l": 3, "games": 7, "wr": 57.1, "icss": 1.6}, {"rank": 22, "name": "Dr. Phil Robert Derek Spike", "href": "https://ld2l.org/profile/76561198973593169", "record": "1 - 0", "w": 1, "l": 0, "games": 1, "wr": 100.0, "icss": 0.0}, {"rank": 23, "name": "milddaddy", "href": "https://ld2l.org/profile/76561197990639266", "record": "1 - 0", "w": 1, "l": 0, "games": 1, "wr": 100.0, "icss": 0.0}, {"rank": 24, "name": "Lotus", "href": "https://ld2l.org/profile/76561198056524081", "record": "1 - 0", "w": 1, "l": 0, "games": 1, "wr": 100.0, "icss": 0.0}, {"rank": 25, "name": "Ripplyloki", "href": "https://ld2l.org/profile/76561199014665707", "record": "1 - 0", "w": 1, "l": 0, "games": 1, "wr": 100.0, "icss": 0.0}, {"rank": 26, "name": "sucaba", "href": "https://ld2l.org/profile/76561198078495584", "record": "1 - 0", "w": 1, "l": 0, "games": 1, "wr": 100.0, "icss": 0.0}, {"rank": 27, "name": "Yamii", "href": "https://ld2l.org/profile/76561198398756537", "record": "1 - 1", "w": 1, "l": 1, "games": 2, "wr": 50.0, "icss": 0.5}, {"rank": 28, "name": "VeX", "href": "https://ld2l.org/profile/76561199086473632", "record": "2 - 2", "w": 2, "l": 2, "games": 4, "wr": 50.0, "icss": 1.0}, {"rank": 29, "name": "Barrett", "href": "https://ld2l.org/profile/76561199096052847", "record": "1 - 1", "w": 1, "l": 1, "games": 2, "wr": 50.0, "icss": 0.5}, {"rank": 30, "name": "Rene al'Thor", "href": "https://ld2l.org/profile/76561198114656609", "record": "1 - 1", "w": 1, "l": 1, "games": 2, "wr": 50.0, "icss": 0.5}, {"rank": 31, "name": "GrapeSlice", "href": "https://ld2l.org/profile/76561198800083179", "record": "4 - 4", "w": 4, "l": 4, "games": 8, "wr": 50.0, "icss": 1.5}, {"rank": 32, "name": "Megumin", "href": "https://ld2l.org/profile/76561198070334596", "record": "1 - 1", "w": 1, "l": 1, "games": 2, "wr": 50.0, "icss": 0.5}, {"rank": 33, "name": "POSITIVE MENTAL ATTITUDE", "href": "https://ld2l.org/profile/76561198084783036", "record": "2 - 2", "w": 2, "l": 2, "games": 4, "wr": 50.0, "icss": 1.0}, {"rank": 34, "name": "ASCLTR3", "href": "https://ld2l.org/profile/76561198085713021", "record": "1 - 1", "w": 1, "l": 1, "games": 2, "wr": 50.0, "icss": 0.5}, {"rank": 35, "name": "Gambit", "href": "https://ld2l.org/profile/76561198063227106", "record": "1 - 1", "w": 1, "l": 1, "games": 2, "wr": 50.0, "icss": 0.5}, {"rank": 36, "name": "Samee1307", "href": "https://ld2l.org/profile/76561198329388418", "record": "1 - 1", "w": 1, "l": 1, "games": 2, "wr": 50.0, "icss": 0.5}, {"rank": 37, "name": "Ransoms", "href": "https://ld2l.org/profile/76561198031674735", "record": "2 - 2", "w": 2, "l": 2, "games": 4, "wr": 50.0, "icss": 1.0}, {"rank": 38, "name": "Leaf", "href": "https://ld2l.org/profile/76561199058477727", "record": "1 - 1", "w": 1, "l": 1, "games": 2, "wr": 50.0, "icss": 0.5}, {"rank": 39, "name": "Лающие собаки", "href": "https://ld2l.org/profile/76561198145427936", "record": "5 - 5", "w": 5, "l": 5, "games": 10, "wr": 50.0, "icss": 1.66}, {"rank": 40, "name": "Hollywood", "href": "https://ld2l.org/profile/76561198116670225", "record": "5 - 6", "w": 5, "l": 6, "games": 11, "wr": 45.5, "icss": 1.57}, {"rank": 41, "name": ".teekay", "href": "https://ld2l.org/profile/76561198013590952", "record": "0 - 1", "w": 0, "l": 1, "games": 1, "wr": 0.0, "icss": 0.0}, {"rank": 42, "name": "bittiesmalls", "href": "https://ld2l.org/profile/76561198074436282", "record": "0 - 1", "w": 0, "l": 1, "games": 1, "wr": 0.0, "icss": 0.0}, {"rank": 43, "name": "champ0044", "href": "https://ld2l.org/profile/76561198114554639", "record": "7 - 8", "w": 7, "l": 8, "games": 15, "wr": 46.7, "icss": 1.82}, {"rank": 44, "name": "LINE", "href": "https://ld2l.org/profile/76561197961377234", "record": "0 - 1", "w": 0, "l": 1, "games": 1, "wr": 0.0, "icss": 0.0}, {"rank": 45, "name": "Video Game Enjoyer", "href": "https://ld2l.org/profile/76561198016829831", "record": "1 - 2", "w": 1, "l": 2, "games": 3, "wr": 33.3, "icss": 0.53}, {"rank": 46, "name": "Kyrix", "href": "https://ld2l.org/profile/76561198088521960", "record": "0 - 1", "w": 0, "l": 1, "games": 1, "wr": 0.0, "icss": 0.0}, {"rank": 47, "name": "Space Cowboy", "href": "https://ld2l.org/profile/76561198084002501", "record": "0 - 1", "w": 0, "l": 1, "games": 1, "wr": 0.0, "icss": 0.0}, {"rank": 48, "name": "rakastan saukkoja", "href": "https://ld2l.org/profile/76561198149243799", "record": "0 - 1", "w": 0, "l": 1, "games": 1, "wr": 0.0, "icss": 0.0}, {"rank": 49, "name": "Hayz", "href": "https://ld2l.org/profile/76561198118928064", "record": "0 - 1", "w": 0, "l": 1, "games": 1, "wr": 0.0, "icss": 0.0}, {"rank": 50, "name": "Doughnut.", "href": "https://ld2l.org/profile/76561199404654614", "record": "0 - 1", "w": 0, "l": 1, "games": 1, "wr": 0.0, "icss": 0.0}, {"rank": 51, "name": "YoungMaster-.若旦那", "href": "https://ld2l.org/profile/76561198330302136", "record": "1 - 2", "w": 1, "l": 2, "games": 3, "wr": 33.3, "icss": 0.53}, {"rank": 52, "name": "In_The_Pool", "href": "https://ld2l.org/profile/76561198006573228", "record": "0 - 1", "w": 0, "l": 1, "games": 1, "wr": 0.0, "icss": 0.0}, {"rank": 53, "name": "Ru Elamo", "href": "https://ld2l.org/profile/76561198054548684", "record": "0 - 1", "w": 0, "l": 1, "games": 1, "wr": 0.0, "icss": 0.0}, {"rank": 54, "name": "gnatiaK", "href": "https://ld2l.org/profile/76561198097978432", "record": "1 - 2", "w": 1, "l": 2, "games": 3, "wr": 33.3, "icss": 0.53}, {"rank": 55, "name": "London", "href": "https://ld2l.org/profile/76561198985453051", "record": "0 - 1", "w": 0, "l": 1, "games": 1, "wr": 0.0, "icss": 0.0}, {"rank": 56, "name": "*Perky* @ WoW Forever Countdown", "href": "https://ld2l.org/profile/76561198001180463", "record": "0 - 1", "w": 0, "l": 1, "games": 1, "wr": 0.0, "icss": 0.0}, {"rank": 57, "name": "Power", "href": "https://ld2l.org/profile/76561198142365668", "record": "4 - 6", "w": 4, "l": 6, "games": 10, "wr": 40.0, "icss": 1.33}, {"rank": 58, "name": "Mareth", "href": "https://ld2l.org/profile/76561198057620696", "record": "10 - 12", "w": 10, "l": 12, "games": 22, "wr": 45.5, "icss": 2.03}, {"rank": 59, "name": "Inno", "href": "https://ld2l.org/profile/76561198114264538", "record": "0 - 2", "w": 0, "l": 2, "games": 2, "wr": 0.0, "icss": 0.0}, {"rank": 60, "name": "Pheonix", "href": "https://ld2l.org/profile/76561198218456140", "record": "0 - 2", "w": 0, "l": 2, "games": 2, "wr": 0.0, "icss": 0.0}, {"rank": 61, "name": "Turtles", "href": "https://ld2l.org/profile/76561198124249363", "record": "0 - 2", "w": 0, "l": 2, "games": 2, "wr": 0.0, "icss": 0.0}, {"rank": 62, "name": "Fish", "href": "https://ld2l.org/profile/76561198262266239", "record": "1 - 4", "w": 1, "l": 4, "games": 5, "wr": 20.0, "icss": 0.46}, {"rank": 63, "name": "F4ITH", "href": "https://ld2l.org/profile/76561199368002408", "record": "1 - 4", "w": 1, "l": 4, "games": 5, "wr": 20.0, "icss": 0.46}, {"rank": 64, "name": "gotham", "href": "https://ld2l.org/profile/76561197963000992", "record": "0 - 4", "w": 0, "l": 4, "games": 4, "wr": 0.0, "icss": 0.0}, {"rank": 65, "name": "Neraidaphobia", "href": "https://ld2l.org/profile/76561197986971345", "record": "2 - 7", "w": 2, "l": 7, "games": 9, "wr": 22.2, "icss": 0.7}, {"rank": 66, "name": "UnAnarchy", "href": "https://ld2l.org/profile/76561199072250905", "record": "0 - 5", "w": 0, "l": 5, "games": 5, "wr": 0.0, "icss": 0.0}];
+const IH_MH = [{"id": "3939", "home": "Radiant", "away": "Dire", "href": "https://ld2l.org/matches/3939"}, {"id": "3926", "home": "Radiant", "away": "Dire", "href": "https://ld2l.org/matches/3926"}, {"id": "3925", "home": "Radiant", "away": "Dire", "href": "https://ld2l.org/matches/3925"}, {"id": "3924", "home": "Radiant", "away": "Dire", "href": "https://ld2l.org/matches/3924"}, {"id": "3923", "home": "Radiant", "away": "Dire", "href": "https://ld2l.org/matches/3923"}, {"id": "3922", "home": "Radiant", "away": "Dire", "href": "https://ld2l.org/matches/3922"}, {"id": "3921", "home": "Radiant", "away": "Dire", "href": "https://ld2l.org/matches/3921"}, {"id": "3920", "home": "Radiant", "away": "Dire", "href": "https://ld2l.org/matches/3920"}, {"id": "3919", "home": "Radiant", "away": "Dire", "href": "https://ld2l.org/matches/3919"}, {"id": "3918", "home": "Radiant", "away": "Dire", "href": "https://ld2l.org/matches/3918"}, {"id": "3917", "home": "Radiant", "away": "Dire", "href": "https://ld2l.org/matches/3917"}, {"id": "3916", "home": "Radiant", "away": "Dire", "href": "https://ld2l.org/matches/3916"}, {"id": "3915", "home": "Radiant", "away": "Dire", "href": "https://ld2l.org/matches/3915"}, {"id": "3914", "home": "Radiant", "away": "Dire", "href": "https://ld2l.org/matches/3914"}, {"id": "3913", "home": "Radiant", "away": "Dire", "href": "https://ld2l.org/matches/3913"}, {"id": "3912", "home": "Radiant", "away": "Dire", "href": "https://ld2l.org/matches/3912"}, {"id": "3911", "home": "Radiant", "away": "Dire", "href": "https://ld2l.org/matches/3911"}, {"id": "3830", "home": "Radiant", "away": "Dire", "href": "https://ld2l.org/matches/3830"}, {"id": "3829", "home": "Radiant", "away": "Dire", "href": "https://ld2l.org/matches/3829"}, {"id": "3808", "home": "Radiant", "away": "Dire", "href": "https://ld2l.org/matches/3808"}, {"id": "3807", "home": "Radiant", "away": "Dire", "href": "https://ld2l.org/matches/3807"}, {"id": "3806", "home": "Radiant", "away": "Dire", "href": "https://ld2l.org/matches/3806"}, {"id": "3805", "home": "Radiant", "away": "Dire", "href": "https://ld2l.org/matches/3805"}, {"id": "3804", "home": "Radiant", "away": "Dire", "href": "https://ld2l.org/matches/3804"}, {"id": "3803", "home": "Radiant", "away": "Dire", "href": "https://ld2l.org/matches/3803"}, {"id": "3802", "home": "Radiant", "away": "Dire", "href": "https://ld2l.org/matches/3802"}, {"id": "3791", "home": "Radiant", "away": "Dire", "href": "https://ld2l.org/matches/3791"}, {"id": "3790", "home": "Radiant", "away": "Dire", "href": "https://ld2l.org/matches/3790"}, {"id": "3789", "home": "Radiant", "away": "Dire", "href": "https://ld2l.org/matches/3789"}, {"id": "3788", "home": "Radiant", "away": "Dire", "href": "https://ld2l.org/matches/3788"}, {"id": "3787", "home": "Radiant", "away": "Dire", "href": "https://ld2l.org/matches/3787"}, {"id": "3786", "home": "Radiant", "away": "Dire", "href": "https://ld2l.org/matches/3786"}, {"id": "3785", "home": "Radiant", "away": "Dire", "href": "https://ld2l.org/matches/3785"}, {"id": "3784", "home": "Radiant", "away": "Dire", "href": "https://ld2l.org/matches/3784"}];
+let ihLbSort = { key: 'rank', dir: 1 };
+let inQueue = false;
+const BASE_QUEUE = ['Winkx', 'Coplice', 'Kyhua', 'EpiPen', 'notHunter', 'Gotham', 'Lotus'];
+
+function escIh(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+function toggleIhGroup() {
+  const grp = document.getElementById('ihSubGrp');
+  const caret = document.getElementById('ihCaret');
+  const btn = document.getElementById('ihToggleBtn');
+  if (!grp) return;
+  const closed = grp.classList.toggle('collapsed');
+  if (caret) caret.classList.toggle('closed', closed);
+  if (btn) btn.setAttribute('aria-expanded', String(!closed));
+}
+
+function openIhTab(tab) {
+  goPage('inhouses');
+  const grp = document.getElementById('ihSubGrp');
+  const caret = document.getElementById('ihCaret');
+  if (grp && grp.classList.contains('collapsed')) {
+    grp.classList.remove('collapsed');
+    if (caret) caret.classList.remove('closed');
+  }
+  document.querySelectorAll('.ih-tab').forEach(b => b.classList.toggle('active', b.dataset.ihtab === tab));
+  document.querySelectorAll('.ih-subpane').forEach(p => p.classList.toggle('active', p.id === 'ih-pane-' + tab));
+  document.querySelectorAll('.rail-subbtn').forEach(b => b.classList.toggle('active', b.dataset.ih === tab));
+  updateQueueUi();
+}
+
+function sortIhLb(key) {
+  if (ihLbSort.key === key) ihLbSort.dir *= -1;
+  else { ihLbSort.key = key; ihLbSort.dir = (key === 'rank' ? 1 : -1); }
+  renderIhLb();
+}
+
+function renderIhLb() {
+  const body = document.getElementById('ihLbBody');
+  if (!body) return;
+  const q = (document.getElementById('ihLbSearch')?.value || '').trim().toLowerCase();
+  const rows = IH_LB.filter(r => !q || r.name.toLowerCase().includes(q)).slice().sort((a,b) => (a[ihLbSort.key] - b[ihLbSort.key]) * ihLbSort.dir);
+  body.innerHTML = rows.map(r => `
+    <tr>
+      <td><strong>${r.rank}</strong></td>
+      <td><a href="${escIh(r.href)}" target="_blank" rel="noopener"><strong>${escIh(r.name)}</strong></a></td>
+      <td>${r.games}</td>
+      <td>${escIh(r.record)}</td>
+      <td style="font-weight:700;color:${r.wr>=55?'#0f766e':(r.wr<45?'#b91c1c':'#334155')};">${r.wr}%</td>
+      <td><strong>${r.icss.toFixed(2)}</strong></td>
+    </tr>`).join('');
+}
+
+function renderIhMh() {
+  const body = document.getElementById('ihMhBody');
+  if (!body) return;
+  const q = (document.getElementById('ihMhSearch')?.value || '').trim().toLowerCase();
+  const rows = IH_MH.filter(m => !q || m.id.toLowerCase().includes(q));
+  body.innerHTML = rows.map(m => `
+    <tr>
+      <td><strong>#${escIh(m.id)}</strong></td>
+      <td>${escIh(m.home)}</td>
+      <td style="color:#64748b;">vs.</td>
+      <td>${escIh(m.away)}</td>
+      <td><a href="${escIh(m.href)}" target="_blank" rel="noopener"><strong>View Match ↗</strong></a></td>
+    </tr>`).join('');
+}
+
+function toggleQueue() {
+  inQueue = !inQueue;
+  updateQueueUi();
+  if (typeof showToast === 'function') {
+    showToast(inQueue ? 'Joined Inhouse Queue (persists while browsing tabs!)' : 'Left Inhouse Queue.');
+  }
+}
+
+function updateQueueUi() {
+  const list = inQueue ? BASE_QUEUE.concat(['You (Queued)']) : BASE_QUEUE.slice();
+  const cnt = list.length + '/10';
+  const rB = document.getElementById('railQBadge');
+  const tB = document.getElementById('tabQBadge');
+  const cB = document.getElementById('qCountBig');
+  const bC = document.getElementById('barQCount');
+  const btn = document.getElementById('qActionBtn');
+  const bar = document.getElementById('ihPersistBar');
+  if (rB) rB.textContent = cnt;
+  if (tB) tB.textContent = cnt;
+  if (cB) cB.textContent = String(list.length);
+  if (bC) bC.textContent = cnt;
+  if (btn) {
+    btn.textContent = inQueue ? 'Leave Queue' : 'Join Queue';
+    btn.style.background = inQueue ? '#b91c1c' : '';
+  }
+  const onQueueTab = document.getElementById('ih-pane-queue')?.classList.contains('active');
+  if (bar) bar.classList.toggle('show', inQueue && !onQueueTab);
+
+  const grid = document.getElementById('qGrid');
+  if (grid) {
+    let h = '';
+    for (let i = 0; i < 10; i++) {
+      const p = list[i];
+      const isYou = p && p.startsWith('You ');
+      h += `<div class="q-slot ${p ? (isYou ? 'you' : 'filled') : ''}">
+        <span><strong>#${i+1}</strong> &nbsp;${p ? escIh(p) : '<em style="color:#94a3b8;">Open slot</em>'}</span>
+        <span style="font-size:11px;font-weight:700;color:${isYou?'#4c1d95':(p?'#0f766e':'#94a3b8')};">${isYou?'LOCKED IN':(p?'READY':'WAITING')}</span>
+      </div>`;
+    }
+    grid.innerHTML = h;
+  }
+}
+
+renderIhLb();
+renderIhMh();
+updateQueueUi();
+if (location.hash === '#inhouses-queue') openIhTab('queue');
+else if (location.hash === '#inhouses-matches') openIhTab('matches');
+else if (location.hash === '#inhouses' || location.hash === '#inhouses-leaderboard') openIhTab('leaderboard');
+else if (location.hash && document.getElementById('page-' + location.hash.slice(1))) goPage(location.hash.slice(1));
+/* IH26_UPGRADE_JS_END */
+
 </script>
 </body>
 </html>
