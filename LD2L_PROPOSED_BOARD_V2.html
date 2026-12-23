@@ -350,8 +350,8 @@ if (new URLSearchParams(window.location.search).get('embed') === '1') {
                 <span class="kc-id">PR #1</span>
                 <span class="kc-track">Phase 1 · Merge First</span>
               </div>
-              <h4>PR #1: Backend Safety-Net, HTTPS &amp; stats.js (10 Fixes · 6 Files)</h4>
-              <p>Zero UI changes, zero DB migrations: constant-time API key helper + log redaction, prod secret guard, bot URL space fix, HTTPS Steam icons, remove dead route, plus all 4 stats.js CLI fixes (3/3 unit tests passing). <a href="./LD2L_PR_BY_PR_ROADMAP.html#card-PR__1" style="color:#99d5c9;font-weight:700;">Exact Diff &amp; Rollback →</a></p>
+              <h4>PR #1: Backend Safety-Net, Log Redaction &amp; HTTPS (5 Files · PR #43)</h4>
+              <p>Zero UI changes, zero DB migrations, <code>stats.js</code> dropped per Greg: constant-time API key helper + missing-body guard + log redaction, prod secret guard, bot URL space fix, HTTPS Steam icons, remove dead route &amp; unused config import (live MariaDB 27 migrations + 3/3 unit tests passing). <a href="./LD2L_PR_DIFFS.html#pr-1" style="color:#99d5c9;font-weight:700;">Exact Diff (6313278) →</a></p>
               <div class="kc-foot">
                 <span class="kc-owner">Branch: <strong>fix/phase1-safety-and-stats</strong></span>
                 <select class="kc-move" aria-label="Change status for T-09" onchange="moveCard('T-09', this.value)">

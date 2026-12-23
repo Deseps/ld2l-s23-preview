@@ -122,7 +122,7 @@
     <div class="jump">
       <a href="https://github.com/gmalysa/ld2l/pull/43" target="_blank" rel="noopener">Live GitHub PR #43 ↗</a>
       <a href="#sandbox-evidence">Triple-Sandbox Evidence ✓</a>
-      <a href="#pr-1">PR #1 · Safety &amp; HTTPS (07af885 · 5 files, +65 / -14)</a>
+      <a href="#pr-1">PR #1 · Safety &amp; HTTPS (6313278 · 5 files, +65 / -15)</a>
       <a href="#pr-2">PR #2 · Website 1 Refresh (2c6b519 · 8 files, +279 / -33)</a>
     </div>
   </section>
@@ -152,7 +152,7 @@
       </div>
       <div style="background:#0f161c;border:1px solid #2b3844;border-radius:10px;padding:12px 14px;font-size:12.6px;">
         <div style="font-family:var(--mono);font-size:11px;color:var(--mint);font-weight:700;margin-bottom:4px;">CLONE B — DEV &amp; TESTS</div>
-        <div style="color:#e6edf3;margin-bottom:4px;"><code>npm install</code> (515 pkgs, EXIT=0). PR #1 (<code>07af885</code>): <code>node --check</code> <strong>5/5 OK</strong>, <code>apikey.test.js</code> <strong>3/3 PASS</strong>.</div>
+        <div style="color:#e6edf3;margin-bottom:4px;"><code>npm install</code> (515 pkgs, EXIT=0). PR #1 (<code>6313278</code>): <code>node --check</code> <strong>5/5 OK</strong>, <code>apikey.test.js</code> <strong>3/3 PASS</strong>.</div>
         <div style="color:#9fb0be;font-family:var(--mono);font-size:11.5px;">PR #2 (2c6b519): 4/4 Dust · 2/2 MD · LESS OK</div>
       </div>
       <div style="background:#0f161c;border:1px solid #2b3844;border-radius:10px;padding:12px 14px;font-size:12.6px;">
@@ -162,7 +162,7 @@
       </div>
     </div>
     <div style="background:rgba(63,185,80,.12);border:1px solid rgba(63,185,80,.45);border-radius:9px;padding:10px 14px;font-size:12.8px;color:#aff5b4;">
-      <strong>Live SQL Verified (MariaDB 11.8.6 in WSL Ubuntu):</strong> All <strong>27 db-migrate migrations</strong> applied cleanly (10 tables created). <code>NODE_ENV=production</code> blocked placeholder <code>'thisisasecret'</code> (exit 1) and booted cleanly with a real test secret (<code>GET /</code> → 200, <code>GET /seasons</code> → 200, dead <code>GET /lobbies/parse</code> → 404). <code>POST /lobbies/results</code> rejected blank &amp; wrong keys, accepted valid key, and logged <code>[redacted]</code> with <strong>0 key leaks</strong>. Before merging PR #43, please confirm prod <code>config.json</code> sets real <code>session_secret</code> and <code>kbaas_key</code> values.
+      <strong>Live SQL Verified (MariaDB 11.8.6 in WSL Ubuntu):</strong> All <strong>27 db-migrate migrations</strong> applied cleanly (10 tables created). <code>NODE_ENV=production</code> blocked placeholder <code>'thisisasecret'</code> (exit 1) and booted cleanly with a real test secret (<code>GET /</code> → 200, <code>GET /seasons</code> → 200, dead <code>GET /lobbies/parse</code> → 404). <code>POST /lobbies/results</code> rejected blank, wrong &amp; non-JSON/missing-body requests cleanly, accepted valid key, and logged <code>[redacted]</code> with <strong>0 key leaks</strong>. Before merging PR #43, please confirm prod <code>config.json</code> sets real <code>session_secret</code> and <code>kbaas_key</code> values.
     </div>
   </section>
   
@@ -172,17 +172,17 @@
           <div class="pr-tags">
             <span class="tag tag-id">PR #1</span>
             <span class="tag tag-br">fix/phase1-safety-and-stats</span>
-            <span class="tag tag-sha">commit 07af885</span>
+            <span class="tag tag-sha">commit 6313278</span>
             <span class="tag tag-base">base f9ad224</span>
           </div>
           <h2>API Key Safety, Log Redaction, HTTPS Steam Icons &amp; Dead Route Removal</h2>
-          <p class="pr-note">Trimmed per Greg&#x27;s feedback — throwaway stats.js removed completely. 5 real production files only, zero UI changes, zero DB migrations. Verified 5/5 syntax OK and 3/3 apikey.test.js PASS.</p>
-          <p class="pr-meta">07af885 · PR #1: API key safety, log redaction, HTTPS Steam icons, remove dead route (2026-12-22 14:56:15 -0800)</p>
+          <p class="pr-note">Trimmed per Greg&#x27;s feedback (throwaway stats.js removed) + missing req.body guard and unused config import removed. 5 real production files only, zero UI changes, zero DB migrations. Verified 5/5 syntax OK, 3/3 apikey.test.js PASS, and live MariaDB 11.8.6 (27 migrations).</p>
+          <p class="pr-meta">6313278 · Guard missing req.body and remove unused config import (2026-12-23 09:17:19 -0800)</p>
         </div>
         <div class="pr-totals">
           <strong>5 files</strong>
           <span class="stat-add">+65</span>
-          <span class="stat-del">-14</span>
+          <span class="stat-del">-15</span>
         </div>
       </div>
       <div class="files-list">
@@ -206,9 +206,9 @@
         <details class="file-diff" open>
           <summary>
             <span class="fd-name">routes/lobbies.js</span>
-            <span class="fd-stat"><span class="stat-add">+3</span> <span class="stat-del">-8</span></span>
+            <span class="fd-stat"><span class="stat-add">+3</span> <span class="stat-del">-9</span></span>
           </summary>
-          <div class="diff-code"><div class="d-line d-hunk">@@ -9,6 +9,7 @@ var logger = require(&#x27;../logger.js&#x27;);</div><div class="d-line d-ctx"> var privs = require(&#x27;../lib/privs.js&#x27;);</div><div class="d-line d-ctx"> var lobbies = require(&#x27;../lib/lobbies.js&#x27;);</div><div class="d-line d-ctx"> var prelobbies = require(&#x27;../lib/prelobbies.js&#x27;);</div><div class="d-line d-add">+var apikey = require(&#x27;../lib/apikey.js&#x27;);</div><div class="d-line d-ctx"> </div><div class="d-line d-ctx"> /**</div><div class="d-line d-ctx">  * List lobbies in progress, give admins the option to create a new lobby</div><div class="d-line d-hunk">@@ -53,11 +54,11 @@ var create = new fl.Chain(</div><div class="d-line d-ctx">  */</div><div class="d-line d-ctx"> var lobby_results = new fl.Chain(</div><div class="d-line d-ctx"> 	function(env, after) {</div><div class="d-line d-del">-		if (env.req.body.key != config.kbaas_key) {</div><div class="d-line d-add">+		if (!apikey.isValidKey(env.req.body.key)) {</div><div class="d-line d-ctx"> 			env.$throw(new Error(&#x27;Incorrect API key given&#x27;));</div><div class="d-line d-ctx"> 			return;</div><div class="d-line d-ctx"> 		}</div><div class="d-line d-del">-		logger.var_dump(env.req.body, &#x27;KBaaS&#x27;);</div><div class="d-line d-add">+		logger.var_dump(apikey.redact(env.req.body), &#x27;KBaaS&#x27;);</div><div class="d-line d-ctx"> 		after();</div><div class="d-line d-ctx"> 	},</div><div class="d-line d-ctx"> 	prelobbies.KBUpdate</div><div class="d-line d-hunk">@@ -81,10 +82,4 @@ module.exports.init_routes = function(server) {</div><div class="d-line d-ctx"> 		post : [&#x27;default&#x27;],</div><div class="d-line d-ctx"> 		fn : lobby_results</div><div class="d-line d-ctx"> 	}, &#x27;post&#x27;);</div><div class="d-line d-del">-</div><div class="d-line d-del">-	server.add_route(&#x27;/lobbies/parse&#x27;, {</div><div class="d-line d-del">-		pre : [&#x27;default&#x27;, &#x27;require_user&#x27;],</div><div class="d-line d-del">-		post : [&#x27;default&#x27;],</div><div class="d-line d-del">-		fn : null</div><div class="d-line d-del">-	}, &#x27;get&#x27;);</div><div class="d-line d-ctx"> };</div></div>
+          <div class="diff-code"><div class="d-line d-hunk">@@ -4,11 +4,11 @@ var fl = require(&#x27;flux-link&#x27;);</div><div class="d-line d-ctx"> var db = require(&#x27;db-filters&#x27;);</div><div class="d-line d-ctx"> var request = require(&#x27;request&#x27;);</div><div class="d-line d-ctx"> </div><div class="d-line d-del">-var config = require(&#x27;../config.js&#x27;);</div><div class="d-line d-ctx"> var logger = require(&#x27;../logger.js&#x27;);</div><div class="d-line d-ctx"> var privs = require(&#x27;../lib/privs.js&#x27;);</div><div class="d-line d-ctx"> var lobbies = require(&#x27;../lib/lobbies.js&#x27;);</div><div class="d-line d-ctx"> var prelobbies = require(&#x27;../lib/prelobbies.js&#x27;);</div><div class="d-line d-add">+var apikey = require(&#x27;../lib/apikey.js&#x27;);</div><div class="d-line d-ctx"> </div><div class="d-line d-ctx"> /**</div><div class="d-line d-ctx">  * List lobbies in progress, give admins the option to create a new lobby</div><div class="d-line d-hunk">@@ -53,11 +53,11 @@ var create = new fl.Chain(</div><div class="d-line d-ctx">  */</div><div class="d-line d-ctx"> var lobby_results = new fl.Chain(</div><div class="d-line d-ctx"> 	function(env, after) {</div><div class="d-line d-del">-		if (env.req.body.key != config.kbaas_key) {</div><div class="d-line d-add">+		if (!apikey.isValidKey(env.req.body &amp;&amp; env.req.body.key)) {</div><div class="d-line d-ctx"> 			env.$throw(new Error(&#x27;Incorrect API key given&#x27;));</div><div class="d-line d-ctx"> 			return;</div><div class="d-line d-ctx"> 		}</div><div class="d-line d-del">-		logger.var_dump(env.req.body, &#x27;KBaaS&#x27;);</div><div class="d-line d-add">+		logger.var_dump(apikey.redact(env.req.body), &#x27;KBaaS&#x27;);</div><div class="d-line d-ctx"> 		after();</div><div class="d-line d-ctx"> 	},</div><div class="d-line d-ctx"> 	prelobbies.KBUpdate</div><div class="d-line d-hunk">@@ -81,10 +81,4 @@ module.exports.init_routes = function(server) {</div><div class="d-line d-ctx"> 		post : [&#x27;default&#x27;],</div><div class="d-line d-ctx"> 		fn : lobby_results</div><div class="d-line d-ctx"> 	}, &#x27;post&#x27;);</div><div class="d-line d-del">-</div><div class="d-line d-del">-	server.add_route(&#x27;/lobbies/parse&#x27;, {</div><div class="d-line d-del">-		pre : [&#x27;default&#x27;, &#x27;require_user&#x27;],</div><div class="d-line d-del">-		post : [&#x27;default&#x27;],</div><div class="d-line d-del">-		fn : null</div><div class="d-line d-del">-	}, &#x27;get&#x27;);</div><div class="d-line d-ctx"> };</div></div>
         </details>
 
         <details class="file-diff" open>
@@ -216,7 +216,7 @@
             <span class="fd-name">routes/season.js</span>
             <span class="fd-stat"><span class="stat-add">+3</span> <span class="stat-del">-3</span></span>
           </summary>
-          <div class="diff-code"><div class="d-line d-hunk">@@ -14,6 +14,7 @@ var seasons = require(&#x27;../lib/seasons.js&#x27;);</div><div class="d-line d-ctx"> var teams = require(&#x27;../lib/teams.js&#x27;);</div><div class="d-line d-ctx"> var matches = require(&#x27;../lib/matches.js&#x27;);</div><div class="d-line d-ctx"> var lobbies = require(&#x27;../lib/lobbies.js&#x27;);</div><div class="d-line d-add">+var apikey = require(&#x27;../lib/apikey.js&#x27;);</div><div class="d-line d-ctx"> </div><div class="d-line d-ctx"> var InhouseQueue = require(&#x27;../lib/InhouseQueue.js&#x27;);</div><div class="d-line d-ctx"> </div><div class="d-line d-hunk">@@ -688,13 +689,12 @@ var leave_inhouse_queue = new fl.Chain(</div><div class="d-line d-ctx">  */</div><div class="d-line d-ctx"> var inhouse_results = new fl.Chain(</div><div class="d-line d-ctx"> 	function(env, after) {</div><div class="d-line d-del">-		logger.var_dump(env.req.body);</div><div class="d-line d-del">-</div><div class="d-line d-del">-		if (env.req.body.key != config.kbaas_key) {</div><div class="d-line d-add">+		if (!apikey.isValidKey(env.req.body.key)) {</div><div class="d-line d-ctx"> 			env.$throw(new Error(&#x27;Incorrect API key given&#x27;));</div><div class="d-line d-ctx"> 			return;</div><div class="d-line d-ctx"> 		}</div><div class="d-line d-ctx"> </div><div class="d-line d-add">+		logger.var_dump(apikey.redact(env.req.body), &#x27;KBaaS inhouse&#x27;);</div><div class="d-line d-ctx"> 		after();</div><div class="d-line d-ctx"> 	},</div><div class="d-line d-ctx"> 	new fl.Branch(</div></div>
+          <div class="diff-code"><div class="d-line d-hunk">@@ -14,6 +14,7 @@ var seasons = require(&#x27;../lib/seasons.js&#x27;);</div><div class="d-line d-ctx"> var teams = require(&#x27;../lib/teams.js&#x27;);</div><div class="d-line d-ctx"> var matches = require(&#x27;../lib/matches.js&#x27;);</div><div class="d-line d-ctx"> var lobbies = require(&#x27;../lib/lobbies.js&#x27;);</div><div class="d-line d-add">+var apikey = require(&#x27;../lib/apikey.js&#x27;);</div><div class="d-line d-ctx"> </div><div class="d-line d-ctx"> var InhouseQueue = require(&#x27;../lib/InhouseQueue.js&#x27;);</div><div class="d-line d-ctx"> </div><div class="d-line d-hunk">@@ -688,13 +689,12 @@ var leave_inhouse_queue = new fl.Chain(</div><div class="d-line d-ctx">  */</div><div class="d-line d-ctx"> var inhouse_results = new fl.Chain(</div><div class="d-line d-ctx"> 	function(env, after) {</div><div class="d-line d-del">-		logger.var_dump(env.req.body);</div><div class="d-line d-del">-</div><div class="d-line d-del">-		if (env.req.body.key != config.kbaas_key) {</div><div class="d-line d-add">+		if (!apikey.isValidKey(env.req.body &amp;&amp; env.req.body.key)) {</div><div class="d-line d-ctx"> 			env.$throw(new Error(&#x27;Incorrect API key given&#x27;));</div><div class="d-line d-ctx"> 			return;</div><div class="d-line d-ctx"> 		}</div><div class="d-line d-ctx"> </div><div class="d-line d-add">+		logger.var_dump(apikey.redact(env.req.body), &#x27;KBaaS inhouse&#x27;);</div><div class="d-line d-ctx"> 		after();</div><div class="d-line d-ctx"> 	},</div><div class="d-line d-ctx"> 	new fl.Branch(</div></div>
         </details>
 
         <details class="file-diff" open>
