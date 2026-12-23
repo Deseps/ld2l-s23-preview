@@ -161,8 +161,8 @@
         <div style="color:#3fb950;font-family:var(--mono);font-size:11.5px;">ROLLBACK_EXACT=True · CLONE_C_CLEAN=True</div>
       </div>
     </div>
-    <div style="background:rgba(210,153,34,.12);border:1px solid rgba(210,153,34,.45);border-radius:9px;padding:10px 14px;font-size:12.8px;color:#fde68a;">
-      <strong>Honest Disclosure (Not Yet Run):</strong> Full Express boot against a live MySQL instance (<code>setup.sql</code> + 27 <code>db-migrate</code> migrations + seeded data) has <em>not</em> been run yet because MySQL is not installed on this local Windows machine. For PR #43, please also confirm production <code>config.json</code> sets real <code>session_secret</code> and <code>kbaas_key</code> values before merging.
+    <div style="background:rgba(63,185,80,.12);border:1px solid rgba(63,185,80,.45);border-radius:9px;padding:10px 14px;font-size:12.8px;color:#aff5b4;">
+      <strong>Live SQL Verified (MariaDB 11.8.6 in WSL Ubuntu):</strong> All <strong>27 db-migrate migrations</strong> applied cleanly (10 tables created). <code>NODE_ENV=production</code> blocked placeholder <code>'thisisasecret'</code> (exit 1) and booted cleanly with a real test secret (<code>GET /</code> → 200, <code>GET /seasons</code> → 200, dead <code>GET /lobbies/parse</code> → 404). <code>POST /lobbies/results</code> rejected blank &amp; wrong keys, accepted valid key, and logged <code>[redacted]</code> with <strong>0 key leaks</strong>. Before merging PR #43, please confirm prod <code>config.json</code> sets real <code>session_secret</code> and <code>kbaas_key</code> values.
     </div>
   </section>
   
