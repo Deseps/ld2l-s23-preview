@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LD2L — Minimalist vs. Sweet Spot vs. Full Polish (Exact Original Layout)</title>
+<style>
+  :root {
+    --bar-bg: #161b22;
+    --bar-border: #30363d;
+    --bar-text: #e6edf3;
+    --page-bg: #ffffff;
+    --side-bg: #f4f4f4;
+    --side-border: #dcdcdc;
+    --ink: #222222;
+    --muted: #555555;
+    --link: #0055aa;
+    --accent: #c2410c;
+    --ok: #1a7f37;
+    --warn: #9a6700;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--page-bg);
+    color: var(--ink);
+    line-height: 1.45;
+  }
+
+  /* Slim Comparison Control Bar */
+  .cmp-bar {
+    background: var(--bar-bg);
+    color: var(--bar-text);
+    border-bottom: 2px solid var(--accent);
+    padding: 10px 16px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+  }
+  .cmp-bar strong { margin-right: 6px; }
+  .cmp-btn {
+    background: #21262d;
+    color: #e6edf3;
+    border: 1px solid #30363d;
+    padding: 6px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .cmp-btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+  .cmp-btn.link-orig {
+    margin-left: auto;
+    background: #238636;
+    border-color: #2ea043;
+    color: #fff;
+  }
+
+  /* Classic LD2L 2-Column Layout (Compact Original Left Sidebar + Dividers) */
+  .ld2l-shell {
+    display: flex;
+    min-height: calc(100vh - 52px);
+  }
+  .ld2l-sidebar {
+    width: 195px;
+    flex-shrink: 0;
+    background: var(--side-bg);
+    border-right: 1px solid var(--side-border);
+    padding: 14px 12px;
+    font-size: 13px;
+  }
+  .ld2l-brand {
+    font-weight: 700;
+    font-size: 18px;
+    letter-spacing: 0.04em;
+    color: #111;
+    margin-bottom: 10px;
+    display: block;
+    text-decoration: none;
+  }
+  .ld2l-divider {
+    border: 0;
+    border-top: 1px solid #cccccc;
+    margin: 10px 0;
+  }
+  .ld2l-nav-head {
+    font-weight: 700;
+    font-size: 12px;
+    text-transform: uppercase;
+    color: #444;
+    margin: 8px 0 4px;
+  }
+  .ld2l-nav-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .ld2l-nav-list li { margin: 2px 0; }
+  .ld2l-nav-list a,
+  .ld2l-nav-list button {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: none;
+    border: none;
+    padding: 2px 0;
+    color: var(--link);
+    text-decoration: none;
+    font-size: 13px;
+    font-family: inherit;
+    cursor: pointer;
+  }
+  .ld2l-nav-list a:hover,
+  .ld2l-nav-list button:hover { text-decoration: underline; }
+  .ld2l-nav-list .active-item { font-weight: 700; color: #111; }
+  .steam-box {
+    margin-top: 12px;
+    padding: 7px 9px;
+    background: #1b2838;
+    color: #c7d5e0;
+    border-radius: 3px;
+    font-size: 12px;
+    text-align: center;
+    font-weight: 600;
+  }
+
+  .ld2l-main {
+    flex: 1;
+    min-width: 0;
+    padding: 22px 26px 48px;
+    max-width: 980px;
+  }
+  h1 { font-size: 22px; margin: 0 0 8px; }
+  h2 { font-size: 17px; margin: 20px 0 8px; border-bottom: 1px solid #ddd; padding-bottom: 4px; }
+  p { margin: 0 0 10px; font-size: 14px; }
+  .note {
+    background: #f8f9fa;
+    border: 1px solid #d0d7de;
+    border-left: 4px solid var(--link);
+    padding: 10px 12px;
+    font-size: 13px;
+    margin: 10px 0 16px;
+  }
+  .note.ok { border-left-color: var(--ok); background: #f3fbf5; }
+  .note.warn { border-left-color: var(--warn); background: #fffaf0; }
+
+  /* Table Wrapping Fix (.ld2l-table-wrap) */
+  .ld2l-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    margin: 10px 0 18px;
+    border: 1px solid #dcdcdc;
+  }
+  table.ld2l-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    min-width: 520px;
+  }
+  table.ld2l-table th,
+  table.ld2l-table td {
+    padding: 7px 10px;
+    border-bottom: 1px solid #e5e5e5;
+    text-align: left;
+    vertical-align: top;
+  }
+  table.ld2l-table th {
+    background: #efefef;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  table.ld2l-table tbody tr:nth-child(even) { background: #fafafa; }
+
+  .q-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    justify-content: space-between;
+    background: #eef7f0;
+    border: 1px solid #b6dec0;
+    padding: 8px 12px;
+    font-size: 13px;
+    margin-bottom: 12px;
+  }
+  .btn-plain {
+    background: #fff;
+    border: 1px solid #999;
+    padding: 4px 10px;
+    font-size: 12px;
+    cursor: pointer;
+    border-radius: 2px;
+  }
+  .btn-plain.active { background: #222; color: #fff; border-color: #222; }
+  .old-news {
+    color: #555;
+    font-size: 13px;
+    border-top: 1px dotted #ccc;
+    padding-top: 8px;
+    margin-top: 8px;
+  }
+  .tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 3px;
+    background: #e9ecef;
+    color: #333;
+  }
+  .tag.green { background: #dafbe1; color: #1a7f37; }
+  .tag.orange { background: #ffedd5; color: #c2410c; }
+  .view-panel { display: none; }
+  .view-panel.active { display: block; }
+
+  @media (max-width: 720px) {
+    .ld2l-shell { flex-direction: column; }
+    .ld2l-sidebar { width: 100%; border-right: none; border-bottom: 1px solid var(--side-border); }
+    .ld2l-main { padding: 16px; }
+    .cmp-btn.link-orig { margin-left: 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cmp-bar">
+  <strong>Compare:</strong>
+  <button class="cmp-btn active" onclick="setMode('opt2', this)">Option 2: Minimalist (Tables Only · ~35 lines)</button>
+  <button class="cmp-btn" onclick="setMode('opt3', this)">Option 3: Sweet Spot (+ 3 Real Fixes · ~95 lines)</button>
+  <button class="cmp-btn" onclick="setMode('diff', this)">Code &amp; Scope Comparison Table</button>
+  <a class="cmp-btn link-orig" href="./">Option 1: Original Preview (+279/-33) ↗</a>
+</div>
+
+<div class="ld2l-shell">
+  <!-- EXACT CLASSIC LD2L LEFT SIDEBAR (compact, dividers, stacked seasons, Steam Sign-In below) -->
+  <aside class="ld2l-sidebar">
+    <a href="#" class="ld2l-brand" onclick="return false;">LD2L</a>
+    <ul class="ld2l-nav-list">
+      <li><a href="#" class="active-item" onclick="showSub('home');return false;">Home</a></li>
+      <li><a href="#" onclick="showSub('about');return false;">About</a></li>
+      <li><a href="#" onclick="showSub('rules');return false;">Rules</a></li>
+      <li><a href="#" onclick="showSub('teams');return false;">Teams &amp; Standings</a></li>
+    </ul>
+
+    <hr class="ld2l-divider">
+    <div class="ld2l-nav-head">Season 23</div>
+    <ul class="ld2l-nav-list">
+      <li><a href="#" onclick="showSub('teams');return false;">Teams</a></li>
+      <li><a href="#" onclick="showSub('teams');return false;">Signups</a></li>
+      <li><a href="#" onclick="showSub('teams');return false;">Standings</a></li>
+    </ul>
+
+    <hr class="ld2l-divider">
+    <div class="ld2l-nav-head">Inhouse 26</div>
+    <ul class="ld2l-nav-list">
+      <li><button onclick="showSub('inhouse')">Leaderboard</button></li>
+      <li><button onclick="showSub('inhouse')">Match History</button></li>
+      <li><button onclick="showSub('inhouse')">Queue</button></li>
+    </ul>
+
+    <hr class="ld2l-divider">
+    <div class="ld2l-nav-head">Thanksgiving Mini 26</div>
+    <ul class="ld2l-nav-list">
+      <li><a href="#" onclick="showSub('home');return false;">Results</a></li>
+    </ul>
+
+    <hr class="ld2l-divider">
+    <div class="steam-box">Sign in through Steam</div>
+  </aside>
+
+  <main class="ld2l-main">
+    <!-- OPTION 2: MINIMALIST (Janky Bits / Table Wrapping Only) -->
+    <div id="mode-opt2" class="view-panel active">
+      <h1>Option 2 — Minimalist ("Janky Bits Only" · ~35 lines)</h1>
+      <div class="note">
+        <strong>Zero layout, color, homepage, or sidebar changes.</strong> Keeps the exact original LD2L sidebar, dividers, stacked seasons, Steam button placement, and old news—literally only wraps wide tables in <code>.ld2l-table-wrap</code> so mobile stops overflowing, adds light row striping/padding, and closes one broken <code>&lt;a&gt;</code> tag.
+      </div>
+
+      <h2>Teams &amp; Standings (Table Wrapping Fix)</h2>
+      <div class="ld2l-table-wrap">
+        <table class="ld2l-table">
+          <thead>
+            <tr><th>Team</th><th>W</th><th>L</th><th>Total Money</th><th>Unspent</th><th>Avg MMR</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><a href="#" onclick="return false;">Team Radiant A</a></td><td>5</td><td>1</td><td>1000</td><td>25</td><td>3,820</td></tr>
+            <tr><td><a href="#" onclick="return false;">Team Dire B</a></td><td>4</td><td>2</td><td>1000</td><td>0</td><td>3,740</td></tr>
+            <tr><td><a href="#" onclick="return false;">Team Mid C</a></td><td>3</td><td>3</td><td>1000</td><td>110</td><td>3,690</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Home Page (Unchanged — Keeps Old Posts)</h2>
+      <p><strong>Season 23 Signups Open</strong> — Mon Oct 13 2025 19:23:48 GMT+0000 (Coordinated Universal Time)</p>
+      <div class="old-news"><strong>Old Post (2019):</strong> Season 7 Registration Archive...</div>
+      <div class="old-news"><strong>Old Post (2017):</strong> Welcome to Learn Dota 2 League...</div>
+      <p style="margin-top:10px;color:#555;font-size:12px;"><em>Notice: In Option 2, the 2017 posts, raw timestamps, and Queue disconnect behavior remain untouched—only the tables and broken tag are fixed.</em></p>
+    </div>
+
+    <!-- OPTION 3: SWEET SPOT (Minimalist + The 3 Real Fixes) -->
+    <div id="mode-opt3" class="view-panel">
+      <h1>Option 3 — Sweet Spot (Minimalist + 3 Real Fixes · ~95 lines)</h1>
+      <div class="note ok">
+        <strong>Same exact classic LD2L layout &amp; sidebar as Option 2</strong>—zero visual overhaul—plus ONLY the 3 real functional/content fixes: (1) current-only Homepage + Mini 26 winner line, (2) updated About/Rules links &amp; dates, (3) Inhouse Leaderboard + Match History + persistent Queue.
+      </div>
+
+      <div id="sub-home">
+        <h2>Home (Fix #1: Current Season Only)</h2>
+        <p style="background:#f3fbf5;border:1px solid #b6dec0;padding:8px 10px;">
+          <strong>Thanksgiving Mini 26:</strong> Congrats to our champions &amp; finalists.
+        </p>
+        <p><strong>Season 23 Signups Open</strong> — Oct 13, 2025 <em>(readable date instead of raw GMT string)</em></p>
+        <p style="color:#555;font-size:13px;">Old 2017–2024 news posts moved out of the main feed so new players see what's active right now.</p>
+      </div>
+
+      <div id="sub-teams">
+        <h2>Teams &amp; Standings (Table Wrapping Fix)</h2>
+        <div class="ld2l-table-wrap">
+          <table class="ld2l-table">
+            <thead>
+              <tr><th>Team</th><th>W</th><th>L</th><th>Total Money</th><th>Unspent</th><th>Avg MMR</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><a href="#" onclick="return false;">Team Radiant A</a></td><td>5</td><td>1</td><td>1000</td><td>25</td><td>3,820</td></tr>
+              <tr><td><a href="#" onclick="return false;">Team Dire B</a></td><td>4</td><td>2</td><td>1000</td><td>0</td><td>3,740</td></tr>
+              <tr><td><a href="#" onclick="return false;">Team Mid C</a></td><td>3</td><td>3</td><td>1000</td><td>110</td><td>3,690</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="sub-inhouse">
+        <h2>Inhouse 26 (Fix #3: Persistent Queue + Match History)</h2>
+        <div class="q-bar">
+          <span><strong>Queue Status:</strong> In Queue (8/10) — switching tabs below will NOT drop you.</span>
+          <div>
+            <button class="btn-plain active" onclick="showIh('lb', this)">Leaderboard</button>
+            <button class="btn-plain" onclick="showIh('mh', this)">Match History</button>
+            <button class="btn-plain" onclick="showIh('q', this)">Queue</button>
+          </div>
+        </div>
+        <div id="ih-lb" class="ld2l-table-wrap">
+          <table class="ld2l-table">
+            <thead><tr><th>#</th><th>Player</th><th>W</th><th>L</th><th>Win %</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td>Player One</td><td>12</td><td>3</td><td>80%</td></tr>
+              <tr><td>2</td><td>Player Two</td><td>10</td><td>5</td><td>67%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div id="ih-mh" class="ld2l-table-wrap" style="display:none;">
+          <table class="ld2l-table">
+            <thead><tr><th>Match</th><th>Winner</th><th>Duration</th><th>Date</th></tr></thead>
+            <tbody>
+              <tr><td>Inhouse #34</td><td>Radiant</td><td>38:14</td><td>Jan 25</td></tr>
+              <tr><td>Inhouse #33</td><td>Dire</td><td>44:02</td><td>Jan 24</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div id="ih-q" class="note warn" style="display:none;">
+          <strong>Queue Lobby (8/10)</strong> — Ready check starts automatically at 10/10, then captains pick teams and <code>c-lobby_launch</code> shows the lobby details.
+        </div>
+      </div>
+
+      <div id="sub-about">
+        <h2>About &amp; Rules (Fix #2: Updated Links &amp; Dates)</h2>
+        <p>Current <code>ld2l.org</code> links, <strong>4,500 MMR</strong> cap, clickable Discord/Liquipedia links, and updated Season 23 schedule/DST dates.</p>
+      </div>
+    </div>
+
+    <!-- COMPARISON TABLE -->
+    <div id="mode-diff" class="view-panel">
+      <h1>Total Required Code Changes — Side-by-Side Comparison</h1>
+      <p>Exact comparison so Greg &amp; the Senate can pick the exact scope they want (smallest diff first vs. full polish).</p>
+      <div class="ld2l-table-wrap">
+        <table class="ld2l-table">
+          <thead>
+            <tr>
+              <th>Option</th>
+              <th>Est. Code Diff</th>
+              <th>Files Touched</th>
+              <th>What Changes</th>
+              <th>What Stays 100% Identical</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="tag green">Option 2</span><br><strong>Minimalist</strong><br>(Janky bits / tables only)</td>
+              <td><strong>~35 lines</strong><br><em>(smallest possible)</em></td>
+              <td><code>ld2l.less</code> (+20)<br><code>templates/standin_table</code> (4)<br><code>templates/teams/list</code> (10)<br><code>templates/markdown</code> (2)</td>
+              <td>Horizontal scroll wrapper on wide tables (fixes 375px phone overflow), light row padding/striping, closes 1 broken <code>&lt;a&gt;</code> tag.</td>
+              <td>Sidebar, colors, fonts, homepage (incl. 2017 news), dates, Inhouse Queue, About/Rules.</td>
+            </tr>
+            <tr>
+              <td><span class="tag orange">Option 3</span><br><strong>Sweet Spot</strong><br>(Minimalist + 3 fixes)</td>
+              <td><strong>~95 lines</strong><br><em>(recommended)</em></td>
+              <td>Option 2 files<br>+ <code>about.md</code> (14)<br>+ <code>rules.md</code> (14)<br>+ <code>routes/index.js</code> (16)<br>+ <code>InhouseQueue.js</code> (~15 grace timer / tabs)</td>
+              <td>Everything in Option 2 <strong>plus</strong> current-only homepage, readable dates, updated About/Rules, and keeping Queue alive while checking Leaderboard/Match History.</td>
+              <td>Exact original left sidebar, horizontal dividers, stacked seasons, Steam Sign-In below, colors &amp; fonts.</td>
+            </tr>
+            <tr>
+              <td><span class="tag">Option 1</span><br><strong>Full Polish (PR #2)</strong><br><em>(already live at ./)</em></td>
+              <td><strong>+279 / -33 lines</strong><br><em>(measured exact)</em></td>
+              <td>8 files total<br>(<code>ld2l.less</code> is +201 of those lines)</td>
+              <td>Everything in Option 3 <strong>plus</strong> cleaner spacing, modern Heritage table/card styling, and team tag badges.</td>
+              <td>All routes, Dust templates, Steam auth, admin workflows, MySQL schema, core LD2L brand.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p><a href="./">← Open Option 1 (Full Polish Preview)</a></p>
+    </div>
+  </main>
+</div>
+
+<script>
+function setMode(mode, btn) {
+  document.querySelectorAll('.cmp-btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  document.querySelectorAll('.view-panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('mode-' + mode).classList.add('active');
+}
+function showSub(id) {
+  const opt3 = document.getElementById('mode-opt3');
+  if (!opt3.classList.contains('active')) {
+    const btn3 = document.querySelectorAll('.cmp-btn')[1];
+    setMode('opt3', btn3);
+  }
+  const el = document.getElementById('sub-' + id);
+  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+function showIh(which, btn) {
+  ['lb', 'mh', 'q'].forEach(k => {
+    document.getElementById('ih-' + k).style.display = (k === which) ? 'block' : 'none';
+  });
+  btn.parentElement.querySelectorAll('.btn-plain').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+</script>
+</body>
+</html>
